@@ -82,12 +82,14 @@
         <li><a href="https://dribbble.com/{{ author.dribbble }}"><i class="fab fa-fw fa-dribbble icon-pad-right" aria-hidden="true"></i>Dribbble</a></li>
       {% endif %}      
       {% if author.github %}
-        {% if author.github_url %}
-          {% assign github_url = author.github_url %}
-        {% elsif author.github contains "://" %}
-          {% assign github_url = author.github %}
+        {% assign github_url = author.github_url | default: "" | strip %}
+        {% if github_url == "" %}
+          {% assign github_handle = author.github | strip | remove: "https://github.com/" | remove: "http://github.com/" | remove: "github.com/" | split: "/" | first %}
+          {% assign github_url = github_handle | prepend: "https://github.com/" %}
+        {% elsif github_url contains "github.io" %}
+          {% assign github_url = "https://github.com/dogrush" %}
         {% else %}
-          {% assign github_url = author.github | prepend: "https://github.com/" %}
+          {% assign github_url = github_url | replace: "https://github.com/https://github.com/", "https://github.com/" | replace: "http://github.com/https://github.com/", "https://github.com/" | replace: "https://github.com/http://github.com/", "https://github.com/" | replace: "http://github.com/http://github.com/", "https://github.com/" %}
         {% endif %}
         <li><a href="{{ github_url }}"><i class="fab fa-fw fa-github icon-pad-right" aria-hidden="true"></i>GitHub</a></li>
       {% endif %}
