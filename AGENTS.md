@@ -2,29 +2,60 @@
 
 Jekyll-based academic personal website (fork of Academic Pages / Minimal Mistakes). Serves as a static portfolio site — no server-side logic, no DB, no CI, no tests.
 
-## Commands
+## Quick Agent Guide
+
+- **Run locally:** `bundle install` then `bundle exec jekyll serve -l -H localhost` (dev server at http://localhost:4000).
+- **Restart required:** Changes to `_config.yml` require restarting the server; Markdown and layout edits reload automatically.
+- **Docker:** Use `chmod -R 777 . && docker compose up` for containerized dev when needed.
+- **Assets:** `npm run uglify` or `npm run build:js` after editing `assets/js/_main.js`.
+- **Don't edit generated site:** Never modify files under `_site/` — edit source under the project root (`_pages/`, `_posts/`, `_talks/`, `_teaching/`, etc.).
+
+## Where to look (important files)
+
+- **Site config:** `_config.yml` — site settings and collections.
+- **Navigation:** `_data/navigation.yml` — header menu structure.
+- **CV data:** `_data/cv.json` (generated). Source: `_pages/cv.md` and `scripts/update_cv_json.sh` / `scripts/cv_markdown_to_json.py`.
+- **Collections/content:** `_posts/`, `_publications/`, `_talks/`, `_teaching/`, `_portfolio/`, `_pages/`.
+- **Layouts & includes:** `_layouts/` and `_includes/` — templates used by pages.
+- **Styles:** `_sass/_custom.scss` overrides theme defaults; change `site_theme` in `_config.yml` to swap themes.
+- **Assets & images:** `assets/` and `images/`.
+
+## Architecture notes
+
+- **Collections:** `teaching` is defined (directory `_teaching/`); other content types use `_pages/` with frontmatter-driven layouts.
+- **CV generation:** Run `scripts/update_cv_json.sh` to regenerate `_data/cv.json` after editing `_pages/cv.md`.
+- **Talk map:** `talkmap.py` geolocates `_talks/*.md` (requires `geopy`, `getorg`).
+
+## Useful commands
 
 ```bash
-bundle install                        # first-time setup
-bundle exec jekyll serve -l -H localhost  # dev server at http://localhost:4000
+# first-time setup
+bundle install
+
+# run local server
+bundle exec jekyll serve -l -H localhost
+
+# docker-based dev
+chmod -R 777 . && docker compose up
+
+# regenerate CV JSON
+./scripts/update_cv_json.sh
+
+# rebuild/minify JS (if edited)
+npm run build:js
 ```
 
-- Changes to `_config.yml` require a server restart; Markdown files reload automatically.
-- Docker: `chmod -R 777 . && docker compose up`
-- JS minification: `npm run uglify` or `npm run build:js` (only needed after editing `assets/js/_main.js`)
+## Project quirks / gotchas
 
-## Architecture
+- MathJax: use `$$...$$` or `\\[...\\]` — single `$...$` does not work.
+- The `Gemfile` includes `github-pages` pinning; prefer using that for local previews consistent with GitHub Pages.
+- No automated tests or linters are configured; manual checks are expected.
 
-- **Single collection defined in `_config.yml`:** `teaching` (dir `_teaching/`). All other content types (publications, talks, projects, posts) use static pages under `_pages/` with frontmatter-driven layouts.
-- **Frontmatter required for collection entries:** `collection: teaching`, `layout: single`, plus `type`, `venue`, `date`, `location`.
-- **Pages** (`_pages/`) use `layout: single` or `layout: archive-taxonomy`, with `author_profile: true` by default.
-- **Data dirs:** `_data/navigation.yml` (header menu), `_data/cv.json` (CV content), `_data/ui-text.yml` (i18n strings).
-- **Custom SCSS** in `_sass/_custom.scss` overrides theme defaults (font, link hover, masthead). Theme switched via `site_theme` in `_config.yml`.
-- **CV generation:** `scripts/update_cv_json.sh` converts `_pages/cv.md` → `_data/cv.json` via `scripts/cv_markdown_to_json.py`.
-- **Talk map:** `talkmap.py` geolocates talk locations from `_talks/*.md` (requires `geopy`, `getorg`).
+## Links & references
 
-## Quirks
+- Project README: [README.md](README.md)
+- Contribution guidance: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Claude-specific notes: [CLAUDE.md](CLAUDE.md)
 
-- MathJax uses `$$...$$` or `\[...\]` delimiters — `$...$` does NOT work.
-- `Gemfile` includes both `github-pages` (pins Jekyll for GitHub Pages compat) and individual plugins — prefer `github-pages` for accurate local preview.
-- No lint, test, or typecheck framework exists in this repo.
+---
+This file is intended to give quick, actionable instructions to AI coding agents and contributors. For more context, inspect the files linked above.

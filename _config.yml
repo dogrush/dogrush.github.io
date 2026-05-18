@@ -49,7 +49,8 @@ author:
   bitbucket        : # Username - Update with your username on the site
   codepen          : # Username
   dribbble         : # Username
-  github           : "https://github.com/dogrush"
+  github           : "dogrush"
+  github_url       : "https://github.com/dogrush"
   kaggle           : # Username  
   stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
 
@@ -167,16 +168,25 @@ exclude:
   - .asset-cache
   - .bundle
   - .github
+  - .agents
+  - .claude
+  - .codex
+  - .devcontainer
   - .jekyll-assets-cache
   - .sass-cache
+  - AGENTS.md
+  - CLAUDE.md
   - assets/js/_main.js
   - assets/js/plugins
   - assets/js/vendor
   - CHANGELOG
   - Capfile
   - config
+  - CONTRIBUTING.md
   - Dockerfile
+  - docker-compose.yaml
   - Gemfile
+  - Gemfile.lock
   - Gruntfile.js
   - gulpfile.js
   - LICENSE
@@ -184,10 +194,18 @@ exclude:
   - log
   - node_modules
   - package.json*
+  - _pages/papers.json
+  - scripts
   - Rakefile
   - README
+  - README.md
+  - start_jekyll_serve.sh
+  - talkmap.ipynb
+  - talkmap.py
+  - talkmap_out.ipynb
   - tmp
   - vendor
+  - "*.Zone.Identifier"
 keep_files:
   - .git
   - .svn

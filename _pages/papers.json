@@ -1,0 +1,830 @@
+{
+  "期刊论文": [
+    {
+      "作者": "Jianlei Yang, Jiacheng Liao, Fanding Lei, Meichen Liu, Lingkun Long, Junyi Chen, Han Wan, Bei Yu, Weisheng Zhao",
+      "论文题目": "TinyFormer: Efficient Sparse Transformer Design and Deployment on Tiny Devices.",
+      "期刊全称": "IEEE Transactions on Circuits and Systems I: Regular Papers",
+      "期刊简称": "TCAS-I",
+      "卷期号": "vol. 73, no. 5",
+      "页码": "pp. 3350-3362",
+      "年度": "2026",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/11275632"
+    },
+    {
+      "作者": "Ao Zhou, Jianlei Yang, Tong Qiao, Yingjie Qi, Zhi Yang, Weisheng Zhao, Chunming Hu",
+      "论文题目": "GCoDE: Efficient Device-Edge Co-Inference for GNNs via Architecture-Mapping Co-Search",
+      "期刊全称": "IEEE Transactions on Computers",
+      "期刊简称": "TC",
+      "卷期号": "vol. 75, no. 1",
+      "页码": "pp. 58–72",
+      "年度": "2026",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/11296746"
+    },
+    {
+      "作者": "Yingjie Qi, Jianlei Yang, Rubing Yang, Cenlin Duan, Xiaolin He, Ziyan He, Weitao Pan, Weisheng Zhao",
+      "论文题目": "CIMinus: Empowering Sparse DNN Workloads Modeling and Exploration on SRAM-Based CIM Architectures",
+      "期刊全称": "IEEE Transactions on Computers",
+      "期刊简称": "TC",
+      "卷期号": "vol. 75, no. 1",
+      "页码": "pp. 380–394",
+      "年度": "2026",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/11224021"
+    },
+    {
+      "作者": "Cenlin Duan, Jianlei Yang, Yikun Wang, Yiou Wang, Yingjie Qi, Xiaolin He, Bonan Yan, Xueyan Wang, Xiaotao Jia, Weisheng Zhao",
+      "论文题目": "Efficient SRAM-PIM Co-Design by Joint Exploration of Value-Level and Bit-Level Sparsity",
+      "期刊全称": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+      "期刊简称": "TCAD",
+      "卷期号": "vol. 45, no. 1",
+      "页码": "pp. 246–259",
+      "年度": "2026",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/11037481"
+    },
+    {
+      "作者": "Ao Zhou, Jianlei Yang, Tong Qiao, Yingjie Qi, Xinming Wei, Cenlin Duan, Weisheng Zhao, Chunming Hu",
+      "论文题目": "ACE-GNN: Adaptive GNN Co-Inference With System-Aware Scheduling in Dynamic Edge Environments",
+      "期刊全称": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+      "期刊简称": "TCAD",
+      "卷期号": "vol. 45, no. 5",
+      "页码": "pp. 2334–2347",
+      "年度": "2026",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/11192475"
+    },
+    {
+      "作者": "Yingjie Qi, Jianlei Yang, Ao Zhou, Tong Qiao, Chunming Hu",
+      "论文题目": "Architectural Implications of GNN Aggregation Programming Abstractions",
+      "期刊全称": "IEEE Computer Architecture Letters",
+      "期刊简称": "CAL",
+      "卷期号": "vol. 23, no. 1",
+      "页码": "pp. 125–128",
+      "年度": "2024",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/10288038"
+    },
+    {
+      "作者": "Ao Zhou, Jianlei Yang, Yingjie Qi, Tong Qiao, Yumeng Shi, Cenlin Duan, Weisheng Zhao, Chunming Hu",
+      "论文题目": "HGNAS: Hardware-Aware Graph Neural Architecture Search for Edge Devices",
+      "期刊全称": "IEEE Transactions on Computers",
+      "期刊简称": "TC",
+      "卷期号": "vol. 73, no. 12",
+      "页码": "pp. 2693–2707",
+      "年度": "2024",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/10644077"
+    },
+    {
+      "作者": "Cenlin Duan, Jianlei Yang, Xiaolin He, Yingjie Qi, Yikun Wang, Yiou Wang, Ziyan He, Bonan Yan, Xueyan Wang, Xiaotao Jia, Weitao Pan, Weisheng Zhao",
+      "论文题目": "DDC-PIM: Efficient Algorithm/Architecture Co-Design for Doubling Data Capacity of SRAM-Based Processing-in-Memory",
+      "期刊全称": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+      "期刊简称": "TCAD",
+      "卷期号": "vol. 43, no. 3",
+      "页码": "pp. 906–918",
+      "年度": "2024",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/10311397"
+    },
+    {
+      "作者": "Huiyi Gu, Xiaotao Jia, Yuhao Liu, Jianlei Yang, Xueyan Wang, Youguang Zhang, Sorin Dan Cotofana, Weisheng Zhao",
+      "论文题目": "CiM-BNN: Computing-in-MRAM Architecture for Stochastic Computing Based Bayesian Neural Network",
+      "期刊全称": "IEEE Transactions on Emerging Topics in Computing",
+      "期刊简称": "TETC",
+      "卷期号": "vol. 12, no. 4",
+      "页码": "pp. 980–990",
+      "年度": "2024",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/10262235"
+    },
+    {
+      "作者": "Xiaotao Jia, Huiyi Gu, Yuhao Liu, Jianlei Yang, Xueyan Wang, Weitao Pan, Youguang Zhang, Sorin Cotofana, Weisheng Zhao",
+      "论文题目": "An Energy-Efficient Bayesian Neural Network Implementation Using Stochastic Computing Method",
+      "期刊全称": "IEEE Transactions on Neural Networks and Learning Systems",
+      "期刊简称": "TNNLS",
+      "卷期号": "vol. 35, no. 9",
+      "页码": "pp. 12913–12923",
+      "年度": "2024",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/10114994"
+    },
+    {
+      "作者": "Yinglin Zhao, Jianlei Yang, Bing Li, Xingzhou Cheng, Xucheng Ye, Xueyan Wang, Xiaotao Jia, Zhaohao Wang, Youguang Zhang, Weisheng Zhao",
+      "论文题目": "NAND-SPIN-based processing-in-MRAM architecture for convolutional neural network acceleration",
+      "期刊全称": "Science China Information Sciences",
+      "期刊简称": "SCIS",
+      "卷期号": "vol. 66, no. 4",
+      "页码": "",
+      "年度": "2023",
+      "备注": "",
+      "论文链接": "https://doi.org/10.1007/s11432-021-3472-9"
+    },
+    {
+      "作者": "Yuntao Wei, Xueyan Wang, Shangtong Zhang, Jianlei Yang, Xiaotao Jia, Zhaohao Wang, Gang Qu, Weisheng Zhao",
+      "论文题目": "IMGA: Efficient In-Memory Graph Convolution Network Aggregation With Data Flow Optimizations",
+      "期刊全称": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+      "期刊简称": "TCAD",
+      "卷期号": "vol. 42, no. 12",
+      "页码": "pp. 4695–4705",
+      "年度": "2023",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/10159135"
+    },
+    {
+      "作者": "Jianlei Yang, Wenzhi Fu, Xingzhou Cheng, Xucheng Ye, Pengcheng Dai, Weisheng Zhao",
+      "论文题目": "S² Engine: A Novel Systolic Architecture for Sparse Convolutional Neural Networks",
+      "期刊全称": "IEEE Transactions on Computers",
+      "期刊简称": "TC",
+      "卷期号": "vol. 71, no. 6",
+      "页码": "pp. 1440–1452",
+      "年度": "2022",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/9450011"
+    },
+    {
+      "作者": "Xueyan Wang, Jianlei Yang, Yinglin Zhao, Xiaotao Jia, Rong Yin, Xuhang Chen, Gang Qu, Weisheng Zhao",
+      "论文题目": "Triangle Counting Accelerations: From Algorithm to In-Memory Computing Architecture",
+      "期刊全称": "IEEE Transactions on Computers",
+      "期刊简称": "TC",
+      "卷期号": "vol. 71, no. 10",
+      "页码": "pp. 2462–2472",
+      "年度": "2022",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/9627790"
+    },
+    {
+      "作者": "Xuhang Chen, Xueyan Wang, Xiaotao Jia, Jianlei Yang, Gang Qu, Weisheng Zhao",
+      "论文题目": "Accelerating Graph-Connected Component Computation With Emerging Processing-In-Memory Architecture",
+      "期刊全称": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+      "期刊简称": "TCAD",
+      "卷期号": "vol. 41, no. 12",
+      "页码": "pp. 5333–5342",
+      "年度": "2022",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/9745146"
+    },
+    {
+      "作者": "Zhengyi Hou, Zhaohao Wang, Chao Wang, Min Wang, You Wang, Xueyan Wang, Cenlin Duan, Jianlei Yang",
+      "论文题目": "Reconfigurable and Dynamically Transformable In-Cache-MPUF System With True Randomness Based on the SOT-MRAM",
+      "期刊全称": "IEEE Transactions on Circuits and Systems I: Regular Papers",
+      "期刊简称": "TCAS-I",
+      "卷期号": "vol. 69, no. 7",
+      "页码": "pp. 2694–2706",
+      "年度": "2022",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/9763870"
+    },
+    {
+      "作者": "Xiaoyi Wang, Shaobin Ma, Sheldon X.-D. Tan, Chase Cook, Liang Chen, Jianlei Yang, Wenjian Yu",
+      "论文题目": "Fast Physics-Based Electromigration Analysis for Full-Chip Networks by Efficient Eigenfunction-Based Solution",
+      "期刊全称": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+      "期刊简称": "TCAD",
+      "卷期号": "vol. 40, no. 3",
+      "页码": "pp. 507–520",
+      "年度": "2021",
+      "备注": "",
+      "论文链接": "https://doi.org/10.1109/TCAD.2020.3001264"
+    },
+    {
+      "作者": "Xiaotao Jia, Jianlei Yang, Runze Liu, Xueyan Wang, Sorin Dan Cotofana, Weisheng Zhao",
+      "论文题目": "Efficient Computation Reduction in Bayesian Neural Networks Through Feature Decomposition and Memorization",
+      "期刊全称": "IEEE Transactions on Neural Networks and Learning Systems",
+      "期刊简称": "TNNLS",
+      "卷期号": "vol. 32, no. 4",
+      "页码": "pp. 1703–1712",
+      "年度": "2021",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/9086730"
+    },
+    {
+      "作者": "Yu Pan, Xiaotao Jia, Zhen Cheng, Peng Ouyang, Xueyan Wang, Jianlei Yang, Weisheng Zhao",
+      "论文题目": "An STT-MRAM based reconfigurable computing-in-memory architecture for general purpose computing",
+      "期刊全称": "CCF Transactions on High Performance Computing",
+      "期刊简称": "CCF THPC",
+      "卷期号": "vol. 2, no. 3",
+      "页码": "pp. 272–281",
+      "年度": "2020",
+      "备注": "",
+      "论文链接": "https://doi.org/10.1007/s42514-020-00038-5"
+    },
+    {
+      "作者": "Jianlei Yang, Yixiao Duan, Tong Qiao, Huanyu Zhou, Jingyuan Wang, Weisheng Zhao",
+      "论文题目": "Prototyping federated learning on edge computing systems",
+      "期刊全称": "Frontiers of Computer Science",
+      "期刊简称": "FCS",
+      "卷期号": "vol. 14, no. 6",
+      "页码": "pp. 146318",
+      "年度": "2020",
+      "备注": "",
+      "论文链接": "https://doi.org/10.1007/s11704-019-9065-2"
+    },
+    {
+      "作者": "Xueyan Wang, Jianlei Yang, Yinglin Zhao, Xiaotao Jia, Gang Qu, Weisheng Zhao",
+      "论文题目": "Hardware Security in Spin-based Computing-in-memory: Analysis, Exploits, and Mitigation Techniques",
+      "期刊全称": "ACM Journal on Emerging Technologies in Computing Systems",
+      "期刊简称": "JETC",
+      "卷期号": "vol. 16, no. 4",
+      "页码": "pp. 37:1–37:18",
+      "年度": "2020",
+      "备注": "",
+      "论文链接": "https://dl.acm.org/doi/10.1145/3397513"
+    },
+    {
+      "作者": "Xiaotao Jia, Jianlei Yang, Pengcheng Dai, Runze Liu, Yiran Chen, Weisheng Zhao",
+      "论文题目": "SPINBIS: Spintronics-Based Bayesian Inference System With Stochastic Computing",
+      "期刊全称": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+      "期刊简称": "TCAD",
+      "卷期号": "vol. 39, no. 4",
+      "页码": "pp. 789–802",
+      "年度": "2020",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8636254"
+    },
+    {
+      "作者": "Bi Wu, Pengcheng Dai, Yuanqing Cheng, Ying Wang, Jianlei Yang, Zhaohao Wang, Dijun Liu, Weisheng Zhao",
+      "论文题目": "A Novel High Performance and Energy Efficient NUCA Architecture for STT-MRAM LLCs With Thermal Consideration",
+      "期刊全称": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+      "期刊简称": "TCAD",
+      "卷期号": "vol. 39, no. 4",
+      "页码": "pp. 803–815",
+      "年度": "2020",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8636413"
+    },
+    {
+      "作者": "Bi Wu, Weisheng Zhao, Xiaobo Sharon Hu, Pengcheng Dai, Zhaohao Wang, Chao Wang, Ying Wang, Jianlei Yang, Yuanqing Cheng, Dijun Liu, Youguang Zhang",
+      "论文题目": "Bulkyflip: A NAND-SPIN-Based Last-Level Cache With Bandwidth-Oriented Write Management Policy",
+      "期刊全称": "IEEE Transactions on Circuits and Systems I: Regular Papers",
+      "期刊简称": "TCAS-I",
+      "卷期号": "vol. 67-I, no. 1",
+      "页码": "pp. 108–120",
+      "年度": "2020",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8854129"
+    },
+    {
+      "作者": "Zhiyao Gong, Keni Qiu, Weiwen Chen, Yuanhui Ni, Yuanchao Xu, Jianlei Yang",
+      "论文题目": "Redesigning pipeline when architecting STT-RAM as registers in rad-hard environment",
+      "期刊全称": "Sustainable Computing: Informatics and Systems",
+      "期刊简称": "SUSCOM",
+      "卷期号": "vol. 22",
+      "页码": "pp. 206–218",
+      "年度": "2019",
+      "备注": "",
+      "论文链接": "https://doi.org/10.1016/j.suscom.2018.09.001"
+    },
+    {
+      "作者": "Jianlei Yang, Xueyan Wang, Qiang Zhou, Zhaohao Wang, Hai Li, Yiran Chen, Weisheng Zhao",
+      "论文题目": "Exploiting Spin-Orbit Torque Devices As Reconfigurable Logic for Circuit Obfuscation",
+      "期刊全称": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+      "期刊简称": "TCAD",
+      "卷期号": "vol. 38, no. 1",
+      "页码": "pp. 57–69",
+      "年度": "2019",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8283597"
+    },
+    {
+      "作者": "Yinglin Zhao, Jianlei Yang, Weisheng Zhao, Aida Todri-Sanial, Yuanqing Cheng",
+      "论文题目": "Power Supply Noise Aware Task Scheduling on Homogeneous 3D MPSoCs Considering the Thermal Constraint",
+      "期刊全称": "Journal of Computer Science and Technology",
+      "期刊简称": "JCST",
+      "卷期号": "vol. 33, no. 5",
+      "页码": "pp. 966–983",
+      "年度": "2018",
+      "备注": "",
+      "论文链接": "https://link.springer.com/article/10.1007/s11390-018-1868-6"
+    },
+    {
+      "作者": "Jianlei Yang, Zhenyu Sun, Xiaobin Wang, Yiran Chen, Hai Li",
+      "论文题目": "Spintronic Memristor as Interface Between DNA and Solid State Devices",
+      "期刊全称": "IEEE Journal on Emerging and Selected Topics in Circuits and Systems",
+      "期刊简称": "JETCAS",
+      "卷期号": "vol. 6, no. 2",
+      "页码": "pp. 212–221",
+      "年度": "2016",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/7448981"
+    },
+    {
+      "作者": "Jianlei Yang, Peiyuan Wang, Yaojun Zhang, Yuanqing Cheng, Weisheng Zhao, Yiran Chen, Hai (Helen) Li",
+      "论文题目": "Radiation-Induced Soft Error Analysis of STT-MRAM: A Device to Circuit Approach",
+      "期刊全称": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+      "期刊简称": "TCAD",
+      "卷期号": "vol. 35, no. 3",
+      "页码": "pp. 380–393",
+      "年度": "2016",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/7239535"
+    },
+    {
+      "作者": "Bi Wu, Yuanqing Cheng, Jianlei Yang, Aida Todri-Sanial, Weisheng Zhao",
+      "论文题目": "Temperature Impact Analysis and Access Reliability Enhancement for 1T1MTJ STT-RAM",
+      "期刊全称": "IEEE Transactions on Reliability",
+      "期刊简称": "TRel",
+      "卷期号": "vol. 65, no. 4",
+      "页码": "pp. 1755–1768",
+      "年度": "2016",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/7479469"
+    },
+    {
+      "作者": "Yuanqing Cheng, Aida Todri-Sanial, Jianlei Yang, Weisheng Zhao",
+      "论文题目": "Alleviating Through-Silicon-Via Electromigration for 3-D Integrated Circuits Taking Advantage of Self-Healing Effect",
+      "期刊全称": "IEEE Transactions on Very Large Scale Integration (VLSI) Systems",
+      "期刊简称": "TVLSI",
+      "卷期号": "vol. 24, no. 11",
+      "页码": "pp. 3310–3322",
+      "年度": "2016",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/7442784"
+    },
+    {
+      "作者": "Jianlei Yang, Yici Cai, Qiang Zhou, Wei Zhao",
+      "论文题目": "A Selected Inversion Approach for Locality Driven Vectorless Power Grid Verification",
+      "期刊全称": "IEEE Transactions on Very Large Scale Integration (VLSI) Systems",
+      "期刊简称": "TVLSI",
+      "卷期号": "vol. 23, no. 11",
+      "页码": "pp. 2617–2628",
+      "年度": "2015",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/6971167"
+    },
+    {
+      "作者": "Jianlei Yang, Yici Cai, Qiang Zhou, Jin Shi",
+      "论文题目": "Friendly Fast Poisson Solver Preconditioning Technique for Power Grid Analysis",
+      "期刊全称": "IEEE Transactions on Very Large Scale Integration (VLSI) Systems",
+      "期刊简称": "TVLSI",
+      "卷期号": "vol. 22, no. 4",
+      "页码": "pp. 899–912",
+      "年度": "2014",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/6497042"
+    },
+    {
+      "作者": "Jianlei Yang, Zuowei Li, Yici Cai, Qiang Zhou",
+      "论文题目": "PowerRush: An Efficient Simulator for Static Power Grid Analysis",
+      "期刊全称": "IEEE Transactions on Very Large Scale Integration (VLSI) Systems",
+      "期刊简称": "TVLSI",
+      "卷期号": "vol. 22, no. 10",
+      "页码": "pp. 2103–2116",
+      "年度": "2014",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/6636066"
+    }
+  ],
+  "会议论文": [
+    {
+      "作者": "Lingkun Long, Rubing Yang, Yushi Huang, Desheng Hui, Ao Zhou, Jianlei Yang",
+      "论文题目": "SlimInfer: Accelerating Long-Context LLM Inference via Dynamic Token Pruning",
+      "会议全称": "AAAI Conference on Artificial Intelligence",
+      "会议简称": "AAAI",
+      "年度": "2026",
+      "备注": "",
+      "论文链接": "https://ojs.aaai.org/index.php/AAAI/article/view/40502/44463"
+    },
+    {
+      "作者": "Xiaolin He, Cenlin Duan, Yingjie Qi, Xiao May, Jianlei Yang",
+      "论文题目": "MIREDO: MIP-Driven Resource-Efficient Dataflow Optimization for Computing-in-Memory Accelerator",
+      "会议全称": "Asia and South Pacific Design Automation Conference",
+      "会议简称": "ASP-DAC",
+      "年度": "2026",
+      "备注": "",
+      "论文链接": "https://arxiv.org/abs/2510.26463"
+    },
+    {
+      "作者": "Yingjie Qi, Jianlei Yang, Yiou Wang, Yikun Wang, Dayu Wang, Ling Tang, Cenlin Duan, Xiaolin He, Weisheng Zhao",
+      "论文题目": "CIMFlow: An Integrated Framework for Systematic Design and Evaluation of Digital CIM Architectures",
+      "会议全称": "ACM/IEEE Design Automation Conference",
+      "会议简称": "DAC",
+      "年度": "2025",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/11133270/"
+    },
+    {
+      "作者": "Haiyang Liu, Xueyan Wang, Jianlei Yang, Xiaotao Jia, Gang Qu, Weisheng Zhao",
+      "论文题目": "Ultra Energy-Efficient Butterfly Counting in Bipartite Networks via Algorithm-Architecture Co-Optimization",
+      "会议全称": "IEEE/ACM International Conference on Computer Aided Design",
+      "会议简称": "ICCAD",
+      "年度": "2025",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/10892345/"
+    },
+    {
+      "作者": "Tong Qiao, Ao Zhou, Yingjie Qi, Yiou Wang, Han Wan, Jianlei Yang, Chunming Hu",
+      "论文题目": "Towards Affordable, Adaptive and Automatic GNN Training on CPU-GPU Heterogeneous Platforms",
+      "会议全称": "IEEE International Conference on Computer Design",
+      "会议简称": "ICCD",
+      "年度": "2025",
+      "备注": "",
+      "论文链接": "https://arxiv.org/abs/2511.07421"
+    },
+    {
+      "作者": "Tianwei Pan, Tianao Dai, Jianlei Yang, Hongbin Jing, Yang Su, Zeyu Hao, Xiaotao Jia, Chunming Hu, Weisheng Zhao",
+      "论文题目": "Finesse: An Agile Design Framework for Pairing-based Cryptography via Software/Hardware Co-Design",
+      "会议全称": "ACM/IEEE International Symposium on Computer Architecture",
+      "会议简称": "ISCA",
+      "年度": "2025",
+      "备注": "",
+      "论文链接": "https://dl.acm.org/doi/10.1145/3716677.3719813"
+    },
+    {
+      "作者": "Ao Zhou, Jianlei Yang, Tong Qiao, Yingjie Qi, Zhi Yang, Weisheng Zhao, Chunming Hu",
+      "论文题目": "Graph Neural Networks Automated Design and Deployment on Device-Edge Co-Inference Systems",
+      "会议全称": "ACM/IEEE Design Automation Conference",
+      "会议简称": "DAC",
+      "年度": "2024",
+      "备注": "",
+      "论文链接": "https://doi.org/10.1145/3649329.3655938"
+    },
+    {
+      "作者": "Cenlin Duan, Jianlei Yang, Yiou Wang, Yikun Wang, Yingjie Qi, Xiaolin He, Bonan Yan, Xueyan Wang, Xiaotao Jia, Weisheng Zhao",
+      "论文题目": "Towards Efficient SRAM-PIM Architecture Design by Exploiting Unstructured Bit-Level Sparsity",
+      "会议全称": "ACM/IEEE Design Automation Conference",
+      "会议简称": "DAC",
+      "年度": "2024",
+      "备注": "",
+      "论文链接": "https://doi.org/10.1145/3649329.3655948"
+    },
+    {
+      "作者": "Mingjun Li, Pengjia Li, Shuo Yin, Shixin Chen, Beichen Li, Chong Tong, Jianlei Yang, Tinghuan Chen, Bei Yu",
+      "论文题目": "WinoGen: A Highly Configurable Winograd Convolution IP Generator for Efficient CNN Acceleration on FPGA",
+      "会议全称": "ACM/IEEE Design Automation Conference",
+      "会议简称": "DAC",
+      "年度": "2024",
+      "备注": "",
+      "论文链接": "https://doi.org/10.1145/3649329.3657392"
+    },
+    {
+      "作者": "Tong Qiao, Jianlei Yang, Yingjie Qi, Ao Zhou, Chen Bai, Bei Yu, Weisheng Zhao, Chunming Hu",
+      "论文题目": "GNNavigator: Towards Adaptive Training of Graph Neural Networks via Automatic Guideline Exploration",
+      "会议全称": "ACM/IEEE Design Automation Conference",
+      "会议简称": "DAC",
+      "年度": "2024",
+      "备注": "",
+      "论文链接": "https://doi.org/10.1145/3649329.3656504"
+    },
+    {
+      "作者": "Yicheng Huang, Xueyan Wang, Tianao Dai, Jianlei Yang, Zhaojun Lu, Xiaotao Jia, Gang Qu, Weisheng Zhao",
+      "论文题目": "LLP-ECCA: A Low-Latency and Programmable Framework for Elliptic Curve Cryptography Accelerators",
+      "会议全称": "IEEE International Test Conference in Asia",
+      "会议简称": "ITC-Asia",
+      "年度": "2024",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/10693527"
+    },
+    {
+      "作者": "Ao Zhou, Jianlei Yang, Yingjie Qi, Yumeng Shi, Tong Qiao, Weisheng Zhao, Chunming Hu",
+      "论文题目": "Hardware-Aware Graph Neural Network Automated Design for Edge Computing Platforms",
+      "会议全称": "ACM/IEEE Design Automation Conference",
+      "会议简称": "DAC",
+      "年度": "2023",
+      "备注": "",
+      "论文链接": "https://doi.org/10.1109/DAC56929.2023.10247754"
+    },
+    {
+      "作者": "Yumeng Shi, Shihao Bai, Xiuying Wei, Ruihao Gong, Jianlei Yang",
+      "论文题目": "Lossy and Lossless (L²) Post-training Model Size Compression",
+      "会议全称": "IEEE/CVF International Conference on Computer Vision",
+      "会议简称": "ICCV",
+      "年度": "2023",
+      "备注": "",
+      "论文链接": "https://openaccess.thecvf.com/content/ICCV2023/html/Shi_Lossy_and_Lossless_L2_Post-training_Model_Size_Compression_ICCV_2023_paper.html"
+    },
+    {
+      "作者": "Mingjun Li, Jianlei Yang, Yingjie Qi, Meng Dong, Yuhao Yang, Runze Liu, Weitao Pan, Bei Yu, Weisheng Zhao",
+      "论文题目": "Eventor: An Efficient Event-Based Monocular Multi-View Stereo Accelerator on FPGA Platform",
+      "会议全称": "ACM/IEEE Design Automation Conference",
+      "会议简称": "DAC",
+      "年度": "2022",
+      "备注": "",
+      "论文链接": "https://dl.acm.org/doi/10.1145/3489517.3530465"
+    },
+    {
+      "作者": "Han Wan, Hongzhen Luo, Zihao Zhong, Jianlei Yang",
+      "论文题目": "Exploring the Factors of Students’ Online Learning Based On Structural Equation Modeling",
+      "会议全称": "IEEE International Conference on Teaching, Assessment and Learning for Engineering",
+      "会议简称": "TALE",
+      "年度": "2022",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/10081541"
+    },
+    {
+      "作者": "Junyu Luo, Jianlei Yang, Xucheng Ye, Xin Guo, Weisheng Zhao",
+      "论文题目": "FedSkel: Efficient Federated Learning on Heterogeneous Systems with Skeleton Gradients Update",
+      "会议全称": "ACM International Conference on Information and Knowledge Management",
+      "会议简称": "CIKM",
+      "年度": "2021",
+      "备注": "",
+      "论文链接": "https://dl.acm.org/doi/10.1145/3459637.3482386"
+    },
+    {
+      "作者": "Ao Zhou, Jianlei Yang, Yeqi Gao, Tong Qiao, Yingjie Qi, Xiaoyi Wang, Yunli Chen, Pengcheng Dai, Weisheng Zhao, Chunming Hu",
+      "论文题目": "Optimizing Memory Efficiency of Graph Neural Networks on Edge Computing Platforms",
+      "会议全称": "IEEE Real-Time and Embedded Technology and Applications Symposium",
+      "会议简称": "RTAS",
+      "年度": "2021",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/9470409"
+    },
+    {
+      "作者": "Pengcheng Dai, Jianlei Yang, Xucheng Ye, Xingzhou Cheng, Junyu Luo, Linghao Song, Yiran Chen, Weisheng Zhao",
+      "论文题目": "SparseTrain: Exploiting Dataflow Sparsity for Efficient Convolutional Neural Networks Training",
+      "会议全称": "ACM/IEEE Design Automation Conference",
+      "会议简称": "DAC",
+      "年度": "2020",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/9218683"
+    },
+    {
+      "作者": "Xueyan Wang, Jianlei Yang, Yinglin Zhao, Yingjie Qi, Meichen Liu, Xingzhou Cheng, Xiaotao Jia, Xiaoming Chen, Gang Qu, Weisheng Zhao",
+      "论文题目": "TCIM: Triangle Counting Acceleration With Processing-In-MRAM Architecture",
+      "会议全称": "ACM/IEEE Design Automation Conference",
+      "会议简称": "DAC",
+      "年度": "2020",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/9218731"
+    },
+    {
+      "作者": "Xucheng Ye, Pengcheng Dai, Junyu Luo, Xin Guo, Yingjie Qi, Jianlei Yang, Yiran Chen",
+      "论文题目": "Accelerating CNN Training by Pruning Activation Gradients",
+      "会议全称": "European Conference on Computer Vision",
+      "会议简称": "ECCV",
+      "年度": "2020",
+      "备注": "",
+      "论文链接": "https://doi.org/10.1007/978-3-030-58523-5_19"
+    },
+    {
+      "作者": "Meng Dong, Zhiliang Qiu, Weitao Pan, Hongbin Zhang, Chenglei Kong, Hui Jin, Jianlei Yang",
+      "论文题目": "Dual-Plane Switch Architecture for Time-Triggered Ethernet",
+      "会议全称": "Great Lakes Symposium on VLSI",
+      "会议简称": "GLSVLSI",
+      "年度": "2020",
+      "备注": "",
+      "论文链接": "https://dl.acm.org/doi/10.1145/3386263.3406935"
+    },
+    {
+      "作者": "Jianlei Yang, Xiaopeng Gao, Weisheng Zhao",
+      "论文题目": "Towards Systems Education for Artificial Intelligence: A Course Practice in Intelligent Computing Architectures",
+      "会议全称": "Great Lakes Symposium on VLSI",
+      "会议简称": "GLSVLSI",
+      "年度": "2020",
+      "备注": "",
+      "论文链接": "https://dl.acm.org/doi/10.1145/3386263.3407647"
+    },
+    {
+      "作者": "Chao Wang, Zhaohao Wang, Yansong Xu, Jianlei Yang, Youguang Zhang, Weisheng Zhao",
+      "论文题目": "Computing-in-Memory Architecture Based on Field-Free SOT-MRAM with Self-Reference Method",
+      "会议全称": "IEEE International Symposium on Circuits and Systems",
+      "会议简称": "ISCAS",
+      "年度": "2020",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/9180735"
+    },
+    {
+      "作者": "Ang Li, Yixiao Duan, Huanrui Yang, Yiran Chen, Jianlei Yang",
+      "论文题目": "TIPRDC: Task-Independent Privacy-Respecting Data Crowdsourcing Framework for Deep Learning with Anonymized Intermediate Representations",
+      "会议全称": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+      "会议简称": "KDD",
+      "年度": "2020",
+      "备注": "Best Student Paper Award",
+      "论文链接": "https://dl.acm.org/doi/10.1145/3394486.3403126"
+    },
+    {
+      "作者": "Runze Liu, Jianlei Yang, Yiran Chen, Weisheng Zhao",
+      "论文题目": "eSLAM: An Energy-Efficient Accelerator for Real-Time ORB-SLAM on FPGA Platform",
+      "会议全称": "ACM/IEEE Design Automation Conference",
+      "会议简称": "DAC",
+      "年度": "2019",
+      "备注": "",
+      "论文链接": "https://dl.acm.org/doi/10.1145/3316781.3317865"
+    },
+    {
+      "作者": "Biao Pan, Kang Wang, Xing Chen, Jinyu Bai, Jianlei Yang, Sai Li, Youguang Zhang, Weisheng Zhao",
+      "论文题目": "Magnetic Skyrmion-Based Neural Recording System Design for Brain Machine Interface",
+      "会议全称": "IEEE International Symposium on Circuits and Systems",
+      "会议简称": "ISCAS",
+      "年度": "2019",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8702383"
+    },
+    {
+      "作者": "Biao Pan, Kang Wang, Xing Chen, Jinyu Bai, Jianlei Yang, Youguang Zhang, Weisheng Zhao",
+      "论文题目": "SR-WTA: Skyrmion Racing Winner-Takes-All Module for Spiking Neural Computing",
+      "会议全称": "IEEE International Symposium on Circuits and Systems",
+      "会议简称": "ISCAS",
+      "年度": "2019",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8702758"
+    },
+    {
+      "作者": "Yinglin Zhao, Jianlei Yang, Xiaotao Jia, Xueyan Wang, Zhaohao Wang, Wang Kang, Youguang Zhang, Weisheng Zhao",
+      "论文题目": "Exploiting Near-Memory Processing Architectures for Bayesian Neural Networks Acceleration",
+      "会议全称": "IEEE Computer Society Annual Symposium on VLSI",
+      "会议简称": "ISVLSI",
+      "年度": "2019",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8839462"
+    },
+    {
+      "作者": "Xiaotao Jia, Jianlei Yang, Zhaohao Wang, Yiran Chen, Hai Helen Li, Weisheng Zhao",
+      "论文题目": "Spintronics based stochastic computing for efficient Bayesian inference system",
+      "会议全称": "Asia and South Pacific Design Automation Conference",
+      "会议简称": "ASP-DAC",
+      "年度": "2018",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8297316"
+    },
+    {
+      "作者": "Xufeng Li, Jianlei Yang, Richong Zhang, Hongyuan Ma",
+      "论文题目": "A Novel Approach on Entity Linking for Encyclopedia Infoboxes",
+      "会议全称": "China Conference on Knowledge Graph and Semantic Computing",
+      "会议简称": "CCKS",
+      "年度": "2018",
+      "备注": "",
+      "论文链接": "https://link.springer.com/chapter/10.1007/978-981-13-5972-8_4"
+    },
+    {
+      "作者": "Wenzhi Fu, Jianlei Yang, Pengcheng Dai, Yiran Chen, Weisheng Zhao",
+      "论文题目": "A Scalable Pipelined Dataflow Accelerator for Object Region Proposals on FPGA Platform",
+      "会议全称": "International Conference on Field-Programmable Technology",
+      "会议简称": "FPT",
+      "年度": "2018",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8742314/"
+    },
+    {
+      "作者": "Bi Wu, Yuanqing Cheng, Pengcheng Dai, Jianlei Yang, Youguang Zhang, Dijun Liu, Ying Wang, Weisheng Zhao",
+      "论文题目": "Thermosiphon: A thermal aware NUCA architecture for write energy reduction of the STT-MRAM based LLCs",
+      "会议全称": "IEEE/ACM International Conference on Computer-Aided Design",
+      "会议简称": "ICCAD",
+      "年度": "2017",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8203815/"
+    },
+    {
+      "作者": "Chenguang Wang, Ming Yan, Yici Cai, Qiang Zhou, Jianlei Yang",
+      "论文题目": "Power Profile Equalizer: A Lightweight Countermeasure against Side-Channel Attack",
+      "会议全称": "IEEE International Conference on Computer Design",
+      "会议简称": "ICCD",
+      "年度": "2017",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8119227/"
+    },
+    {
+      "作者": "Jinglan Liu, Yukun Ding, Jianlei Yang, Ulf Schlichtmann, Yiyu Shi",
+      "论文题目": "Generative adversarial network based scalable on-chip noise sensor placement",
+      "会议全称": "IEEE International System-on-Chip Conference",
+      "会议简称": "SOCC",
+      "年度": "2017",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8226048/"
+    },
+    {
+      "作者": "Zhiyao Gong, Keni Qiu, Weiwen Chen, Yuanhui Ni, Yuanchao Xu, Jianlei Yang",
+      "论文题目": "Pipeline Optimizations of Architecting STT-RAM as Registers in Rad-Hard Environment",
+      "会议全称": "IEEE Trustcom/BigDataSE/ICESS",
+      "会议简称": "TrustCom",
+      "年度": "2017",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/8029524/"
+    },
+    {
+      "作者": "Xueyan Wang, Xiaotao Jia, Qiang Zhou, Yici Cai, Jianlei Yang, Mingze Gao, Gang Qu",
+      "论文题目": "Secure and Low-Overhead Circuit Obfuscation Technique with Multiplexers",
+      "会议全称": "Great Lakes Symposium on VLSI",
+      "会议简称": "GLSVLSI",
+      "年度": "2016",
+      "备注": "",
+      "论文链接": "https://dl.acm.org/doi/10.1145/2902961.2902998"
+    },
+    {
+      "作者": "Linuo Xue, Yuanqing Cheng, Jianlei Yang, Peiyuan Wang, Yuan Xie",
+      "论文题目": "ODESY: A novel 3T-3MTJ cell design with optimized area DEnsity, scalability and latencY",
+      "会议全称": "IEEE/ACM International Conference on Computer-Aided Design",
+      "会议简称": "ICCAD",
+      "年度": "2016",
+      "备注": "",
+      "论文链接": "https://dl.acm.org/doi/10.1145/2966986.2967007"
+    },
+    {
+      "作者": "Chenchen Liu, Qing Yang, Bonan Yan, Jianlei Yang, Xiaocong Du, Weijie Zhu, Hao Jiang, Qing Wu, Mark Barnell, Hai Li",
+      "论文题目": "A Memristor Crossbar Based Computing Engine Optimized for High Speed and Accuracy",
+      "会议全称": "IEEE Computer Society Annual Symposium on VLSI",
+      "会议简称": "ISVLSI",
+      "年度": "2016",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/7560182/"
+    },
+    {
+      "作者": "You Wang, Hao Cai, Lirida A. B. Naviner, Jacques-Olivier Klein, Jianlei Yang, Weisheng Zhao",
+      "论文题目": "A novel circuit design of true random number generator using magnetic tunnel junction",
+      "会议全称": "IEEE/ACM International Symposium on Nanoscale Architectures",
+      "会议简称": "NANOARCH",
+      "年度": "2016",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/7568638/"
+    },
+    {
+      "作者": "Jianlei Yang, Liwei Ma, Kang Zhao, Yici Cai, Tin-Fook Ngai",
+      "论文题目": "Early stage real-time SoC power estimation using RTL instrumentation",
+      "会议全称": "Asia and South Pacific Design Automation Conference",
+      "会议简称": "ASP-DAC",
+      "年度": "2015",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/7059105/"
+    },
+    {
+      "作者": "Bonan Yan, Zheng Li, Yaojun Zhang, Jianlei Yang, Hai Li, Weisheng Zhao, Pierre Chor-Fung Chia",
+      "论文题目": "A High-Speed Robust NVM-TCAM Design Using Body Bias Feedback",
+      "会议全称": "Great Lakes Symposium on VLSI",
+      "会议简称": "GLSVLSI",
+      "年度": "2015",
+      "备注": "Best Paper Award Nomination",
+      "论文链接": "https://dl.acm.org/doi/10.1145/2742060.2742099"
+    },
+    {
+      "作者": "Zheng Li, Chenchen Liu, Yandan Wang, Bonan Yan, Chaofei Yang, Jianlei Yang, Hai Li",
+      "论文题目": "An overview on memristor crossbar based neuromorphic circuit and architecture",
+      "会议全称": "IFIP/IEEE International Conference on Very Large Scale Integration",
+      "会议简称": "VLSI-SoC",
+      "年度": "2015",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/7314418/"
+    },
+    {
+      "作者": "Wei Zhao, Yici Cai, Jianlei Yang",
+      "论文题目": "Fast vectorless power grid verification using maximum voltage drop location estimation",
+      "会议全称": "Asia and South Pacific Design Automation Conference",
+      "会议简称": "ASP-DAC",
+      "年度": "2014",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/6742911/"
+    },
+    {
+      "作者": "Jianlei Yang, Chenguang Wang, Yici Cai, Qiang Zhou",
+      "论文题目": "Power supply noise aware evaluation framework for side channel attacks and countermeasures",
+      "会议全称": "International Conference on Field-Programmable Technology",
+      "会议简称": "FPT",
+      "年度": "2014",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/7032890/"
+    },
+    {
+      "作者": "Wei Zhao, Yici Cai, Jianlei Yang",
+      "论文题目": "A multilevel H-matrix-based approximate matrix inversion algorithm for vectorless power grid verification",
+      "会议全称": "Asia and South Pacific Design Automation Conference",
+      "会议简称": "ASP-DAC",
+      "年度": "2013",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/6509650/"
+    },
+    {
+      "作者": "Jianlei Yang, Yici Cai, Qiang Zhou, Wei Zhao",
+      "论文题目": "Selected inversion for vectorless power grid verification by exploiting locality",
+      "会议全称": "IEEE International Conference on Computer Design",
+      "会议简称": "ICCD",
+      "年度": "2013",
+      "备注": "Best Paper Award",
+      "论文链接": "https://ieeexplore.ieee.org/document/6657065/"
+    },
+    {
+      "作者": "Jianlei Yang, Zuowei Li, Yici Cai, Qiang Zhou",
+      "论文题目": "PowerRush: Efficient transient simulation for power grid analysis",
+      "会议全称": "IEEE/ACM International Conference on Computer-Aided Design",
+      "会议简称": "ICCAD",
+      "年度": "2012",
+      "备注": "",
+      "论文链接": "https://dl.acm.org/doi/10.1145/2429384.2429490"
+    },
+    {
+      "作者": "Feifei Niu, Qiang Zhou, Hailong Yao, Yici Cai, Jianlei Yang, Chin Ngai Sze",
+      "论文题目": "Obstacle-avoiding and slew-constrained buffered clock tree synthesis for skew optimization",
+      "会议全称": "ACM Great Lakes Symposium on VLSI",
+      "会议简称": "GLSVLSI",
+      "年度": "2011",
+      "备注": "",
+      "论文链接": "https://dl.acm.org/doi/10.1145/1982862.1982885"
+    },
+    {
+      "作者": "Jianlei Yang, Zuowei Li, Yici Cai, Qiang Zhou",
+      "论文题目": "PowerRush: A linear simulator for power grid",
+      "会议全称": "IEEE/ACM International Conference on Computer-Aided Design",
+      "会议简称": "ICCAD",
+      "年度": "2011",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/6105374/"
+    },
+    {
+      "作者": "Jianlei Yang, Yici Cai, Qiang Zhou, Jin Shi",
+      "论文题目": "Fast poisson solver preconditioned method for robust power grid analysis",
+      "会议全称": "IEEE/ACM International Conference on Computer-Aided Design",
+      "会议简称": "ICCAD",
+      "年度": "2011",
+      "备注": "",
+      "论文链接": "https://ieeexplore.ieee.org/document/6105315/"
+    }
+  ]
+}

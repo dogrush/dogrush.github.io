@@ -16,7 +16,7 @@ let determineComputedTheme = () => {
   if (themeSetting != "system") {
     return themeSetting;
   }
-  return (userPref && userPref("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
 
 // detect OS/browser preference
@@ -104,7 +104,8 @@ $(document).ready(function () {
 
   // Enable the sticky footer
   var bumpIt = function () {
-    $("body").css("margin-bottom", $(".page__footer").outerHeight(true));
+    const footerHeight = $(".page__footer").outerHeight(true) || 0;
+    $("body").css("margin-bottom", footerHeight);
   }
   $(window).resize(function () {
     didResize = true;

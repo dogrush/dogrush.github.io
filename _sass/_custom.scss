@@ -27,6 +27,24 @@ p,
   text-align: justify !important;
 }
 
+/* Publications page list items */
+.publication-list {
+  padding-left: 1.4em;
+  margin-top: 0;
+  margin-bottom: 1.5em;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+}
+
+.publication-list li {
+  display: list-item !important;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  margin: 0 0 0.75em 0;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
 /* =======================
    2. 页面标题 / h1~h6
    ======================= */
