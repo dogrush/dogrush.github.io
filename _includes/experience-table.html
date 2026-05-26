@@ -1,0 +1,11 @@
+<table class="compact-table experience-table">
+  <tbody>
+    {% for item in site.data.experience %}
+      <tr>
+        <td data-label="Period">{{ item.period }}</td>
+        <td data-label="Role">{{ item.role }}</td>
+        <td data-label="Institution">{{ item.institution }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

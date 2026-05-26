@@ -232,23 +232,57 @@ a:focus,
    ======================= */
 @media (max-width: 1024px) {
 
-  /* 导航栏：允许换行 */
+  /* 导航栏：压缩间距并交给 greedy-nav 收纳 */
+  .masthead__inner-wrap {
+    padding: 0 0.75em;
+  }
+
+  .greedy-nav {
+    min-width: 0;
+  }
+
   .greedy-nav .visible-links {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-start;
-    row-gap: 0.5em;
   }
 
   .greedy-nav .visible-links .masthead__menu-item--lg {
-    flex: 1 1 100%;
+    flex: 0 1 auto;
+    min-width: 0;
   }
 
   .greedy-nav .visible-links .masthead__menu-item {
-    white-space: normal;
+    white-space: nowrap;
   }
 
   .greedy-nav .visible-links a {
-    margin: 0 0.3rem;
+    margin: 0 0.45rem;
+  }
+
+  .masthead a,
+  .masthead .masthead__menu a,
+  .masthead .masthead__menu-item a {
+    font-size: 1rem !important;
+    line-height: 1.25;
+  }
+
+  .greedy-nav button {
+    height: 2rem;
+    padding: 0 0.65rem;
+    color: #1A73E8;
+    background: transparent;
+    border: 1px solid var(--global-border-color);
+    border-radius: 4px;
+  }
+
+  .greedy-nav .hidden-links {
+    margin-top: 0.5rem;
+    max-width: min(18rem, calc(100vw - 1.5rem));
+  }
+
+  .greedy-nav .hidden-links a {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.95rem !important;
   }
 
   /* 作者区域：左列（头像+作者信息），右列（链接纵向） */
@@ -327,19 +361,136 @@ a:focus,
   .research-direction,
   .project-card {
     flex-direction: column !important;
+    align-items: center;
+    margin-bottom: 1.5em;
+    padding: 0.85em;
   }
 
   .research-direction .research-img,
   .project-card img {
     width: 100% !important;
-    max-width: 300px;
+    max-width: 260px;
     margin-right: 0 !important;
-    margin-bottom: 1em;
+    margin-bottom: 0.85em;
   }
 
   /* Publications：长条目允许换行 */
-  .page__content p {
-    word-break: break-word;
+  .page__content p,
+  .publication-list li {
     overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 600px) {
+
+  #main {
+    margin-top: 1.25em;
+    padding-left: 0.85em;
+    padding-right: 0.85em;
+  }
+
+  .post-content p,
+  .page__content p,
+  .main-content p,
+  .publication-list,
+  .publication-list li {
+    text-align: left !important;
+    text-justify: auto !important;
+  }
+
+  .publication-list {
+    padding-left: 1.1em;
+    line-height: 1.5;
+  }
+
+  .publication-list li {
+    margin-bottom: 0.65em;
+    overflow-wrap: anywhere;
+  }
+
+  .experience-table,
+  .experience-table tbody,
+  .experience-table tr,
+  .experience-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .experience-table {
+    border: 0;
+    font-size: 0.95rem;
+  }
+
+  .experience-table tr {
+    margin-bottom: 0.75em;
+    padding: 0.65em 0.75em;
+    border: 1px solid var(--global-border-color);
+    border-radius: 4px;
+  }
+
+  .experience-table td {
+    padding: 0.1em 0;
+    border: 0;
+  }
+
+  .experience-table td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: #1A73E8;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .masthead__inner-wrap {
+    padding: 0 0.65em;
+  }
+
+  .masthead a,
+  .masthead .masthead__menu a,
+  .masthead .masthead__menu-item a {
+    font-size: 0.95rem !important;
+  }
+
+  .sidebar div[itemscope] {
+    display: block !important;
+  }
+
+  .sidebar .author__avatar {
+    float: left;
+    margin-right: 0.85em !important;
+    margin-bottom: 0.35em !important;
+  }
+
+  .sidebar .author__avatar img {
+    max-width: 84px;
+  }
+
+  .sidebar .author__content {
+    min-height: 84px;
+  }
+
+  .sidebar .author__urls-wrapper {
+    clear: both;
+    margin-top: 0.75em;
+  }
+
+  .sidebar .author__urls li,
+  .sidebar .author__urls.social-icons li,
+  .sidebar .author__urls a,
+  .sidebar .author__urls.social-icons a {
+    font-size: 0.9rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .research-direction,
+  .project-card {
+    margin-bottom: 1.25em;
+    padding: 0.75em;
+  }
+
+  .research-direction .research-img,
+  .project-card img {
+    max-width: 230px;
   }
 }

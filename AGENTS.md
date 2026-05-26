@@ -4,18 +4,18 @@ Jekyll-based academic personal website (fork of Academic Pages / Minimal Mistake
 
 ## Quick Agent Guide
 
-- **Run locally:** `bundle install` then `bundle exec jekyll serve -l -H localhost` (dev server at http://localhost:4000).
+- **Run locally:** `bundle install` then `./preview.sh start` (dev server at http://localhost:4000).
+- **Production build:** `./build.sh`.
 - **Restart required:** Changes to `_config.yml` require restarting the server; Markdown and layout edits reload automatically.
 - **Docker:** Use `chmod -R 777 . && docker compose up` for containerized dev when needed.
 - **Assets:** `npm run uglify` or `npm run build:js` after editing `assets/js/_main.js`.
-- **Don't edit generated site:** Never modify files under `_site/` — edit source under the project root (`_pages/`, `_posts/`, `_talks/`, `_teaching/`, etc.).
+- **Don't edit generated site:** Never modify files under `_site/` — edit source under the project root (`_pages/`, `_teaching/`, `_data/`, `_includes/`, etc.).
 
 ## Where to look (important files)
 
 - **Site config:** `_config.yml` — site settings and collections.
 - **Navigation:** `_data/navigation.yml` — header menu structure.
-- **CV data:** `_data/cv.json` (generated). Source: `_pages/cv.md` and `scripts/update_cv_json.sh` / `scripts/cv_markdown_to_json.py`.
-- **Collections/content:** `_posts/`, `_publications/`, `_talks/`, `_teaching/`, `_portfolio/`, `_pages/`.
+- **Collections/content:** `_pages/` and `_teaching/`.
 - **Layouts & includes:** `_layouts/` and `_includes/` — templates used by pages.
 - **Styles:** `_sass/_custom.scss` overrides theme defaults; change `site_theme` in `_config.yml` to swap themes.
 - **Assets & images:** `assets/` and `images/`.
@@ -23,8 +23,6 @@ Jekyll-based academic personal website (fork of Academic Pages / Minimal Mistake
 ## Architecture notes
 
 - **Collections:** `teaching` is defined (directory `_teaching/`); other content types use `_pages/` with frontmatter-driven layouts.
-- **CV generation:** Run `scripts/update_cv_json.sh` to regenerate `_data/cv.json` after editing `_pages/cv.md`.
-- **Talk map:** `talkmap.py` geolocates `_talks/*.md` (requires `geopy`, `getorg`).
 
 ## Useful commands
 
@@ -33,13 +31,13 @@ Jekyll-based academic personal website (fork of Academic Pages / Minimal Mistake
 bundle install
 
 # run local server
-bundle exec jekyll serve -l -H localhost
+./preview.sh start
+
+# production build
+./build.sh
 
 # docker-based dev
 chmod -R 777 . && docker compose up
-
-# regenerate CV JSON
-./scripts/update_cv_json.sh
 
 # rebuild/minify JS (if edited)
 npm run build:js

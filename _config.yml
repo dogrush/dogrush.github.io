@@ -175,7 +175,9 @@ exclude:
   - .jekyll-assets-cache
   - .sass-cache
   - AGENTS.md
+  - CHECK.md
   - CLAUDE.md
+  - CODEX.md
   - assets/js/_main.js
   - assets/js/plugins
   - assets/js/vendor
@@ -199,10 +201,8 @@ exclude:
   - Rakefile
   - README
   - README.md
-  - start_jekyll_serve.sh
-  - talkmap.ipynb
-  - talkmap.py
-  - talkmap_out.ipynb
+  - build.sh
+  - preview.sh
   - tmp
   - vendor
   - "*.Zone.Identifier"

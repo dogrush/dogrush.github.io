@@ -1,0 +1,8 @@
+- title: "CIMFlow"
+  image: "/images/cimflow.svg"
+  links:
+    - label: "GitHub Repository"
+      url: "https://github.com/BUAA-CI-LAB/CIMFlow"
+    - label: "Project Website"
+      url: "https://www.cimflow.org/"
+  description: "An integrated framework for systematic design and evaluation of digital Computing-in-Memory (CIM) architectures."

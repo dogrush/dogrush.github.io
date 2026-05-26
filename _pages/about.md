@@ -11,13 +11,7 @@ I am a Professor at Beihang University. My research focuses on intelligent compu
 
 ## Education and Work Experience
 
-<table class="compact-table">
-  <tr><td>2024–Present</td><td>Professor</td><td>School of Computer Science and Engineering, Beihang University</td></tr>
-  <tr><td>2016–2024</td><td>Associate Professor</td><td>School of Computer Science and Engineering, Beihang University</td></tr>
-  <tr><td>2014–2016</td><td>Postdoc</td><td>Electrical and Computer Engineering, University of Pittsburgh</td></tr>
-  <tr><td>2013–2014</td><td>Research Intern</td><td>Intel Labs China</td></tr>
-  <tr><td>2009–2014</td><td>PhD</td><td>Computer Science, Tsinghua University</td></tr>
-</table>
+{% include experience-table.html %}
 
 ## Research Interests
 

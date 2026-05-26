@@ -15,10 +15,7 @@ lines.append('title: "Recent Publications"')
 lines.append('author_profile: true')
 lines.append('---')
 lines.append('')
-# Required top two lines
-lines.append('Recent Publications')
-lines.append('')
-lines.append('You can also find all my articles on my Google Scholar or DBLP profile.')
+lines.append('You can also find all my articles on my [Google Scholar](https://scholar.google.com/citations?user=HLEelmYAAAAJ) or [DBLP](https://dblp.org/pid/99/9547-1.html) profile.')
 lines.append('')
 
 def bold_jianlei(authors):
@@ -84,5 +81,5 @@ for i, item in enumerate(data.get('会议论文', []), start=1):
     lines.append(line)
 lines.append('{: .publication-list}')
 
-out_path.write_text('\n'.join(lines), encoding='utf-8')
+out_path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 print(f'Wrote {out_path}')
