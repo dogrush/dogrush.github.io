@@ -1,0 +1,113 @@
+{
+  "A3GNN": {
+    "arxiv": "https://arxiv.org/abs/2511.07421",
+    "title": "Towards Affordable, Adaptive and Automatic GNN Training on CPU-GPU Heterogeneous Platforms",
+    "type": "conference",
+    "url": "https://doi.org/10.1109/ICCD65941.2025.00019",
+    "venue": "ICCD",
+    "year": "2025"
+  },
+  "CIMFlow": {
+    "arxiv": "https://arxiv.org/abs/2505.01107",
+    "code": "https://github.com/BUAA-CI-LAB/CIMFlow",
+    "title": "CIMFlow: An Integrated Framework for Systematic Design and Evaluation of Digital CIM Architectures",
+    "type": "conference",
+    "url": "https://doi.org/10.1109/DAC63849.2025.11133270",
+    "venue": "DAC",
+    "year": "2025"
+  },
+  "EcoVLA": {
+    "arxiv": "https://arxiv.org/abs/2608.15502",
+    "title": "EcoVLA: Energy-Efficient Device-Edge Co-inference for Vision-Language-Action Models Under Real-Time Constraints",
+    "type": "conference",
+    "url": "https://doi.org/10.1007/978-981-92-4805-6_46",
+    "venue": "APPT",
+    "year": "2026"
+  },
+  "Finesse": {
+    "arxiv": "https://arxiv.org/abs/2509.10051",
+    "title": "Finesse: An Agile Design Framework for Pairing-based Cryptography via Software/Hardware Co-Design",
+    "type": "conference",
+    "url": "https://doi.org/10.1145/3695053.3731033",
+    "venue": "ISCA",
+    "year": "2025"
+  },
+  "Focus-dLLM": {
+    "arxiv": "https://arxiv.org/abs/2602.02159",
+    "title": "Focus-dLLM: Accelerating Long-Context Diffusion LLM Inference via Confidence-Guided Context Focusing",
+    "type": "conference",
+    "url": "https://doi.org/10.18653/V1/2026.ACL-LONG.556",
+    "venue": "ACL",
+    "year": "2026"
+  },
+  "GSpad": {
+    "title": "GSpad: Speculative Action Decoding with Guarded Commit for Long-Horizon Vision-and-Language Navigation",
+    "type": "conference",
+    "url": "/publications/#paper-GSpad",
+    "venue": "AAAI",
+    "year": "2027"
+  },
+  "HPIM": {
+    "arxiv": "https://arxiv.org/abs/2509.12993",
+    "title": "HPIM: Heterogeneous Processing-In-Memory-based Accelerator for Large Language Models Inference",
+    "type": "journal",
+    "url": "https://doi.org/10.1109/TCAD.2026.3710643",
+    "venue": "TCAD",
+    "year": "2026"
+  },
+  "LLP-ECCA": {
+    "title": "LLP-ECCA: A Low-Latency and Programmable Framework for Elliptic Curve Cryptography Accelerators",
+    "type": "conference",
+    "url": "https://doi.org/10.1109/ITC-ASIA62534.2024.10661323",
+    "venue": "ITC-Asia",
+    "year": "2024"
+  },
+  "MIREDO": {
+    "arxiv": "https://arxiv.org/abs/2510.26463",
+    "title": "MIREDO: MIP-Driven Resource-Efficient Dataflow Optimization for Computing-in-Memory Accelerator",
+    "type": "conference",
+    "url": "https://doi.org/10.1109/ASP-DAC66049.2026.11420477",
+    "venue": "ASP-DAC",
+    "year": "2026"
+  },
+  "MegaGraph": {
+    "arxiv": "https://arxiv.org/abs/2609.34420",
+    "title": "MegaGraph: Towards Efficient Training of Large-Scale Graph Transformers with Automated Hybrid Parallelism",
+    "type": "conference",
+    "url": "https://arxiv.org/pdf/2609.34420",
+    "venue": "ICCD",
+    "year": "2026"
+  },
+  "PolyCIM": {
+    "arxiv": "https://arxiv.org/abs/2609.34351",
+    "title": "PolyCIM: Improving Data Reuse in Digital CIM Accelerators with Polyhedral-Based Compilation",
+    "type": "conference",
+    "url": "https://arxiv.org/pdf/2609.34351",
+    "venue": "ICCAD",
+    "year": "2026"
+  },
+  "RLinf": {
+    "arxiv": "https://arxiv.org/abs/2509.15965",
+    "title": "RLinf: Flexible and Efficient Large-Scale Reinforcement Learning via Macro-to-Micro Flow Transformation",
+    "type": "conference",
+    "url": "https://www.usenix.org/conference/osdi26/presentation/yu-chao",
+    "venue": "OSDI",
+    "year": "2026"
+  },
+  "SPIMOE": {
+    "arxiv": "https://arxiv.org/abs/2609.34612",
+    "title": "SPIMOE: Exploiting Hybrid Sparsity for Reasoning MoE Inference on Heterogeneous PIM Architectures",
+    "type": "conference",
+    "url": "https://arxiv.org/pdf/2609.34612",
+    "venue": "ICCAD",
+    "year": "2026"
+  },
+  "SlimInfer": {
+    "arxiv": "https://arxiv.org/abs/2508.06447",
+    "title": "SlimInfer: Accelerating Long-Context LLM Inference via Dynamic Token Pruning",
+    "type": "conference",
+    "url": "https://doi.org/10.1609/AAAI.V40I38.40502",
+    "venue": "AAAI",
+    "year": "2026"
+  }
+}

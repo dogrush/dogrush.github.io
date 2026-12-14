@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 cd "$ROOT_DIR"
 
 SITE_URL="${SITE_URL:-https://dogrush.github.io}"
@@ -11,11 +11,12 @@ CLEAN_DESTINATION="${CLEAN_DESTINATION:-1}"
 STRICT="${STRICT:-1}"
 JEKYLL_ENV="${JEKYLL_ENV:-production}"
 EXTRA_JEKYLL_ARGS="${EXTRA_JEKYLL_ARGS:-}"
-BUILD_CONFIG=""
+BUILD_TMPDIR=""
 
 cleanup() {
-  if [[ -n "$BUILD_CONFIG" && -f "$BUILD_CONFIG" ]]; then
-    rm -f "$BUILD_CONFIG"
+  if [[ -n "$BUILD_TMPDIR" ]]; then
+    rm -f "$BUILD_TMPDIR/config.yml"
+    rmdir "$BUILD_TMPDIR"
   fi
 }
 trap cleanup EXIT
@@ -73,47 +74,58 @@ SETTINGS
     fail "SITE_URL should be an https:// URL for production. Override SITE_URL only if you are intentionally testing."
   fi
 
-  if [[ "$BUILD_DESTINATION" == "/" || "$BUILD_DESTINATION" == "." || "$BUILD_DESTINATION" == "$ROOT_DIR" ]]; then
-    fail "Refusing unsafe BUILD_DESTINATION: $BUILD_DESTINATION"
-  fi
+  validate_config_value "SITE_URL" "$SITE_URL"
+  validate_config_value "BASEURL" "$BASEURL"
 }
 
-clean_destination() {
-  if [[ "$CLEAN_DESTINATION" != "1" ]]; then
-    echo "Skipping clean step."
-    return
+prepare_destination() {
+  # Jekyll can remove stale files even when the explicit clean step is off.
+  local requested="$BUILD_DESTINATION"
+  [[ "$requested" != -* && "/$requested/" != */../* && ! -L "${requested%/}" ]] ||
+    fail "Unsafe output path: $requested"
+  mkdir -p "$requested"
+  BUILD_DESTINATION="$(cd "$requested" && pwd -P)"
+  if [[ "$BUILD_DESTINATION" != "$ROOT_DIR/_site" ]]; then
+    local tmp_root system_tmp
+    tmp_root="$(cd /tmp && pwd -P)"
+    system_tmp="$(cd "${TMPDIR:-/tmp}" && pwd -P)"
+    case "$BUILD_DESTINATION/" in
+      "$ROOT_DIR"/.build/*/) ;;
+      "$ROOT_DIR"/*) fail "Use _site or a dedicated directory below .build/" ;;
+      "$tmp_root"/*/|"$system_tmp"/*/) ;;
+      *) [[ "$CLEAN_DESTINATION" == 0 ]] || fail "Use a dedicated temporary output directory" ;;
+    esac
+    [[ "$BUILD_DESTINATION" != / && "$ROOT_DIR/" != "$BUILD_DESTINATION/"* ]] ||
+      fail "Refusing to build into a parent of this project"
+    if [[ ! -f "$BUILD_DESTINATION/.dogrush-build" && -n "$(ls -A "$BUILD_DESTINATION")" ]]; then
+      fail "Use a new or empty directory for a custom build: $BUILD_DESTINATION"
+    fi
   fi
 
-  mkdir -p "$BUILD_DESTINATION"
-
-  if [[ -d "$BUILD_DESTINATION" ]]; then
-    case "$BUILD_DESTINATION" in
-      _site|"$ROOT_DIR"/_site|/tmp/*|"$ROOT_DIR"/.build/*)
-        echo "Cleaning destination: $BUILD_DESTINATION"
-        find "$BUILD_DESTINATION" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
-        ;;
-      *)
-        fail "Refusing to clean custom destination outside /tmp, _site, or .build: $BUILD_DESTINATION"
-        ;;
-    esac
+  if [[ "$CLEAN_DESTINATION" == 1 ]]; then
+    echo "Cleaning destination: $BUILD_DESTINATION"
+    find "$BUILD_DESTINATION" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
   fi
 }
 
 build_site() {
-  validate_config_value "SITE_URL" "$SITE_URL"
-  validate_config_value "BASEURL" "$BASEURL"
-
-  BUILD_CONFIG="$(mktemp /tmp/dogrush-jekyll-config.XXXXXX.yml)"
+  BUILD_TMPDIR="$(mktemp -d "${TMPDIR:-/tmp}/dogrush-build.XXXXXXXX")"
+  local build_config="$BUILD_TMPDIR/config.yml"
   {
     printf "url: '%s'\n" "$SITE_URL"
     printf "baseurl: '%s'\n" "$BASEURL"
-  } > "$BUILD_CONFIG"
+  } > "$build_config"
 
-  build_args=(build --destination "$BUILD_DESTINATION" --config "_config.yml,$BUILD_CONFIG")
+  build_args=(build --destination "$BUILD_DESTINATION" --config "_config.yml,$build_config")
 
   if [[ -n "$EXTRA_JEKYLL_ARGS" ]]; then
     # shellcheck disable=SC2206
     extra_args=( $EXTRA_JEKYLL_ARGS )
+    for arg in "${extra_args[@]}"; do
+      case "$arg" in
+        -d*|--destination*) fail "Set BUILD_DESTINATION for the build output" ;;
+      esac
+    done
     build_args+=("${extra_args[@]}")
   fi
 
@@ -129,35 +141,47 @@ check_output() {
 
   echo "Running post-build checks ..."
 
-  for required in index.html sitemap.xml robots.txt; do
-    [[ -f "$BUILD_DESTINATION/$required" ]] || fail "Missing required output: $required"
+  for required in index.html 404.html feed.xml sitemap.xml robots.txt assets/css/main.css assets/js/main.min.js \
+    {research,project,publications,code,teaching,news}/index.html; do
+    [[ -s "$BUILD_DESTINATION/$required" ]] || fail "Missing required output: $required"
   done
 
   unexpected=(
+    .build
+    _pages/papers.json
+    papers.json
+    assets/js/_main.js
+    assets/js/plugins
     CHECK.md
+    CONTRIBUTING.md
+    Dockerfile
+    docker-compose.yaml
     CODEX.md
     AGENTS.md
     CLAUDE.md
     README.md
     Gemfile
     Gemfile.lock
+    package.json
+    package-lock.json
+    node_modules
+    vendor
+    local
+    scripts
     build.sh
     preview.sh
+    setup.sh
   )
 
   for path in "${unexpected[@]}"; do
     [[ ! -e "$BUILD_DESTINATION/$path" ]] || fail "Unexpected maintenance file in build output: $path"
   done
 
-  if find "$BUILD_DESTINATION" \( -name 'cv.json' -o -name '*json_cv*' \) | grep -q .; then
+  if find "$BUILD_DESTINATION" \( -name 'cv.json' -o -name '*json_cv*' \) | grep . >/dev/null; then
     fail "Unexpected CV artifact found in build output."
   fi
 
-  if grep -R --include='*.html' -n '\.\./images' "$BUILD_DESTINATION" >/tmp/dogrush-build-relative-images.txt 2>/dev/null; then
-    cat /tmp/dogrush-build-relative-images.txt >&2
-    fail "Generated HTML still contains ../images references."
-  fi
-
+  bundle exec ruby scripts/check_site.rb "$BUILD_DESTINATION" "$SITE_URL" "$BASEURL"
   echo "Post-build checks passed."
 }
 
@@ -175,8 +199,14 @@ case "${1:-}" in
 esac
 
 confirm_settings
-clean_destination
+[[ -r scripts/env.sh && -f Gemfile.lock ]] || fail "Missing scripts/env.sh or Gemfile.lock. Check the source checkout."
+source scripts/env.sh || fail "Could not load the Ruby environment."
+bundle check >/dev/null || fail "Missing Jekyll dependencies. Run ./setup.sh first."
+prepare_destination
 build_site
+if [[ "$BUILD_DESTINATION" != "$ROOT_DIR/_site" ]]; then
+  touch "$BUILD_DESTINATION/.dogrush-build"
+fi
 check_output
 
 echo "Build complete: $BUILD_DESTINATION"

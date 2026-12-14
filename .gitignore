@@ -1,22 +1,20 @@
-# Ignore the contents of the _site directory and other cache directories
-_site/
-.sass-cache/
-.jekyll.pid
-.jekyll.log
+# Jekyll outputs and local previews
+/_site/
+/.build/
+/.sass-cache/
+/.jekyll-cache/
+/.jekyll-metadata
+/.jekyll.pid
+/.jekyll.log
+/local/
 
-# Ignore the directory for local files during development
-local/
-
-# Ignore the Gemfile that is generated
-Gemfile.lock
-
-# Ignore files created by npm
-node_modules
-package-lock.json
-
-# Ignore the vendor file at root level and bundle for alternative installation
+# Installed dependencies and per-machine configuration
+/node_modules/
 /vendor/
-.bundle/
+/.bundle/
+__pycache__/
+*.py[cod]
 
-# Ignore folders related to IDEs
+# Editor and OS files
 .vscode/
+.DS_Store

@@ -5,6 +5,6 @@ type: "Undergraduate Course"
 permalink: /teaching/csapp
 venue: "School of Artificial Intelligence"
 date: 2020-03-01
-location: "Spring 2020 - Present"
-weight: 2
+location: "Spring 2020 - 2026"
+weight: 3
 ---

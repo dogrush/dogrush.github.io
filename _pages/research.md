@@ -1,11 +1,13 @@
 ---
+description: "Research at the Computational Intelligence Lab spans intelligent computing architectures, machine learning systems and embodied intelligence."
 permalink: /research/
 title: "Research Overview"
 author_profile: true
 ---
 
-Our research group (CI-Lab) focuses on advancing the frontiers of intelligent computing through innovative research and development. Below are our main research interests.
+I lead the [Computational Intelligence Lab (CI-Lab)]({{ site.author.uri }}) at Beihang University. We study how to train large models, run them on small devices, and help robots respond in real time.
 
-{% for item in site.data.research %}
-  {% include research-direction.html image=item.image title=item.title description=item.description %}
+{% for area in site.data.research %}
+  {% assign projects = site.data.projects | where: "area", area.id %}
+  {% include research-topic.html item=area projects=projects first=forloop.first %}
 {% endfor %}

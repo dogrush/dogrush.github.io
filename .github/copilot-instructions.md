@@ -1,10 +1,3 @@
-This repository uses an `AGENTS.md` file at the repository root for agent guidance.
+Read [AGENTS.md](../AGENTS.md) for setup, preview and build commands. See [CODEX.md](../CODEX.md) for the source of each page and the publication generation workflow.
 
-Quick pointers for Copilot-style agents:
-
-- Read [AGENTS.md](../AGENTS.md) first for repo-specific conventions and commands.
-- Setup: run `bundle install` then `bundle exec jekyll serve -l -H localhost` to preview changes.
-- When modifying content, edit source files (`_pages/`, `_talks/`, `_teaching/`, `_posts/`) not `_site/`.
-- For content generation tasks, inspect `scripts/` (notably `update_cv_json.sh` and `cv_markdown_to_json.py`).
-
-If you need more context, consult `README.md`, `CONTRIBUTING.md`, or `CLAUDE.md`.
+Edit the Jekyll sources. Leave `_site/` and `local/preview/` to Jekyll. Run `./build.sh` to check the rendered site.

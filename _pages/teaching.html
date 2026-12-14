@@ -1,13 +1,18 @@
 ---
 layout: archive
-title: "Course Teaching"
+title: "Teaching"
+description: "Undergraduate and graduate courses taught by Jianlei Yang at Beihang University, from computer organization to deep learning systems."
 permalink: /teaching/
 author_profile: true
 ---
 
-{% include base_path %}
-
-{% assign sorted_teaching = site.teaching | sort: "weight" %}
-{% for post in sorted_teaching %}
-  {% include archive-single.html %}
-{% endfor %}
+{% assign courses = site.teaching | sort: "weight" %}
+<ul class="course-list">
+  {% for course in courses %}
+    <li id="course-{{ course.url | split: '/' | last }}">
+      <strong>{{ course.title | escape }}</strong>
+      {% include course-tags.html course=course %}
+      <span class="course-period">{{ course.location | escape }}</span>
+    </li>
+  {% endfor %}
+</ul>

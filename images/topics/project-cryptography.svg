@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 208" role="img" aria-labelledby="title desc">
+  <title id="title">Adding points on a real elliptic curve</title>
+  <desc id="desc">On the curve y² = x³ − 3x + 2.6 over the reals, the line through P and Q meets the curve again at the negative of P + Q. Reflection across the x-axis gives P + Q.</desc>
+  <style>
+    :root {
+      --paper:#f8fafc; --ink:#162e4c; --muted:#506680; --rule:#c2d0df;
+      --blue:#235ca1; --sky:#dceafb; --teal:#08776f; --mint:#d7f2eb;
+      --ember:#ae4b17; --sand:#ffead7;
+    }
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --paper:#202c3b; --ink:#edf3fa; --muted:#c1cede; --rule:#51677e;
+        --blue:#91c1ff; --sky:#273f5e; --teal:#6edaca; --mint:#1c4948;
+        --ember:#ffb77e; --sand:#573a2b;
+      }
+    }
+    text { font: 16px Arial, sans-serif; fill:var(--ink); text-anchor:middle }
+    .math { font:italic 20px Georgia, serif }
+  </style>
+  <defs>
+    <marker id="flow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--teal)"/>
+    </marker>
+    <marker id="soft" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--muted)"/>
+    </marker>
+    <!-- Parametrize by t = sqrt(x − r), where r is the real root of x³ − 3x + 2.6. -->
+    <path id="branch" d="M23.04 104.00
+              C23.04 99.15 23.70 94.30 25.02 89.59
+              C26.35 84.89 28.33 80.33 30.98 76.07
+              C33.63 71.81 36.94 67.85 40.92 64.32
+              C44.89 60.80 49.52 57.71 54.82 55.21
+              C60.12 52.72 66.08 50.80 72.70 49.62
+              C79.32 48.44 86.61 47.98 94.55 48.38
+              C102.50 48.78 111.11 50.04 120.38 52.25
+              C129.65 54.47 139.58 57.66 150.18 61.76
+              C160.77 65.86 172.03 71.04 183.95 76.05
+              C195.87 81.05 208.45 85.92 221.69 82.85
+              C234.94 79.78 248.84 69.93 263.41 58.07
+              C277.98 46.21 293.21 31.91 309.10 15.71"/>
+  </defs>
+  <rect width="336" height="208" fill="var(--paper)"/>
+  <g stroke="var(--muted)" stroke-width="1.3" fill="none" marker-end="url(#soft)">
+    <path d="M10 104H324"/><path d="M151 197V10"/>
+  </g>
+  <text class="math" x="316" y="123">x</text>
+  <text class="math" x="164" y="22">y</text>
+  <g stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linecap="round">
+    <use href="#branch"/>
+    <use href="#branch" transform="translate(0 208) scale(1 -1)"/>
+  </g>
+
+  <!-- Secant y = 0.22x + 1.48. Its third intersection is −(P + Q). -->
+  <path d="M11 78.44L324 49.56" stroke="var(--ember)" stroke-width="2"/>
+  <path d="M267.39 60V145" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#flow)"/>
+  <g fill="var(--ember)" stroke="var(--paper)" stroke-width="1.6">
+    <circle cx="30.65" cy="76.62" r="5.2"/><circle cx="157.97" cy="64.88" r="5.2"/>
+  </g>
+  <circle cx="267.39" cy="54.78" r="4.6" fill="var(--paper)" stroke="var(--ember)" stroke-width="2.3"/>
+  <circle cx="267.39" cy="153.22" r="5.4" fill="var(--teal)" stroke="var(--paper)" stroke-width="1.6"/>
+  <g>
+    <text x="22" y="64" class="math">P</text>
+    <text x="174" y="53" class="math">Q</text>
+    <text x="232" y="42" class="math">−(P + Q)</text>
+    <text x="235" y="173" class="math" style="fill:var(--teal)">P + Q</text>
+  </g>
+</svg>

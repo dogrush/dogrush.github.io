@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 PID_FILE="$ROOT_DIR/.jekyll.pid"
 LOG_FILE="$ROOT_DIR/.jekyll.log"
 HOST="${HOST:-localhost}"
@@ -28,21 +28,32 @@ Environment:
 USAGE
 }
 
+is_preview_process() {
+  local pid="$1" command_line process_dir
+  [[ "$pid" =~ ^[1-9][0-9]*$ ]] || return 1
+  command_line="$(ps -ww -p "$pid" -o command= 2>/dev/null)" || return 1
+  [[ "$command_line" == *"jekyll serve "*"--destination local/preview"* ]] || return 1
+  if [[ -d "/proc/$pid/cwd" ]]; then
+    process_dir="$(readlink "/proc/$pid/cwd")" || return 1
+  else
+    process_dir="$(lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')" || return 1
+  fi
+  [[ "$process_dir" == "$ROOT_DIR" ]]
+}
+
 is_running() {
-  [[ -f "$PID_FILE" ]] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null
+  [[ -f "$PID_FILE" ]] && is_preview_process "$(cat "$PID_FILE")"
 }
 
 port_available() {
   local port="$1"
 
   if command -v ss >/dev/null 2>&1; then
-    ! ss -ltn 2>/dev/null | awk '{print $4}' | grep -Eq "[:.]$port$"
-    return
-  fi
-
-  if command -v lsof >/dev/null 2>&1; then
-    ! lsof -iTCP:"$port" -sTCP:LISTEN -P -n >/dev/null 2>&1
-    return
+    if ss -ltn 2>/dev/null | awk '{print $4}' | grep -E "[:.]$port$" >/dev/null; then
+      return 1
+    fi
+  elif command -v lsof >/dev/null 2>&1 && lsof -iTCP:"$port" -sTCP:LISTEN -P -n >/dev/null 2>&1; then
+    return 1
   fi
 
   return 0
@@ -74,8 +85,11 @@ start_server() {
     return
   fi
 
+  [[ -r scripts/env.sh ]] || { echo "Missing scripts/env.sh" >&2; exit 1; }
+  source scripts/env.sh
+  bundle check >/dev/null || { echo "Missing Jekyll dependencies. Run ./setup.sh first." >&2; exit 1; }
   rm -f "$PID_FILE"
-  jekyll_args=(serve -H "$HOST" -P "$PORT")
+  jekyll_args=(serve -H "$HOST" -P "$PORT" --destination local/preview)
   if [[ "$LIVE_RELOAD" != "0" ]]; then
     selected_livereload_port="$(choose_livereload_port)"
     jekyll_args+=(-l --livereload-port "$selected_livereload_port")
@@ -85,11 +99,14 @@ start_server() {
   if [[ "$LIVE_RELOAD" != "0" ]]; then
     echo "LiveReload port: $selected_livereload_port"
   fi
-  nohup bundle exec jekyll "${jekyll_args[@]}" >"$LOG_FILE" 2>&1 &
+  # Keep the preview alive after an editor task or a non-interactive shell exits.
+  nohup ruby -e 'Process.setsid unless Process.getpgrp == Process.pid; exec(*ARGV)' \
+    bundle exec jekyll "${jekyll_args[@]}" </dev/null >"$LOG_FILE" 2>&1 &
   echo "$!" >"$PID_FILE"
 
   for _ in {1..10}; do
-    if ! is_running; then
+    # The new process starts as Ruby and then execs Jekyll.
+    if ! kill -0 "$!" 2>/dev/null; then
       echo "Jekyll failed to start. Recent log output:"
       tail -n 40 "$LOG_FILE" 2>/dev/null || true
       rm -f "$PID_FILE"
@@ -111,13 +128,14 @@ start_server() {
 }
 
 stop_server() {
-  if ! is_running; then
+  local pid=""
+  if [[ -f "$PID_FILE" ]]; then pid="$(cat "$PID_FILE")"; fi
+  if ! is_preview_process "$pid"; then
     echo "No managed Jekyll process is running."
     rm -f "$PID_FILE"
     return
   fi
 
-  pid="$(cat "$PID_FILE")"
   echo "Stopping Jekyll PID $pid ..."
   kill "$pid"
 
@@ -131,7 +149,9 @@ stop_server() {
   done
 
   echo "Process did not stop cleanly; sending SIGKILL."
-  kill -9 "$pid" 2>/dev/null || true
+  if is_preview_process "$pid"; then
+    kill -9 "$pid" 2>/dev/null || true
+  fi
   rm -f "$PID_FILE"
 }
 

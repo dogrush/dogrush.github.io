@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 208" role="img" aria-labelledby="title desc">
+  <title id="title">From distributed training to inference</title>
+  <desc id="desc">A GPU cluster trains a shared model. The trained model can serve requests on servers or be compressed for inference on an embedded device.</desc>
+  <style>
+    :root {
+      --paper:#f8fafc; --ink:#162e4c; --blue:#235ca1; --sky:#dceafb;
+      --teal:#08776f; --mint:#d7f2eb; --accent:#ae4b17; --sand:#ffead7;
+    }
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --paper:#202c3b; --ink:#edf3fa; --blue:#91c1ff; --sky:#273f5e;
+        --teal:#6edaca; --mint:#1c4948; --accent:#ffb77e; --sand:#573a2b;
+      }
+    }
+    text { font:600 16px Arial, sans-serif; text-anchor:middle; fill:var(--ink); stroke:none }
+    .note { font-weight:400; font-size:15px }
+    .blue { stroke:var(--blue); fill:var(--sky) }
+    .teal { stroke:var(--teal); fill:var(--mint) }
+    .orange { stroke:var(--accent); fill:var(--sand) }
+    .lines { stroke-linejoin:round; stroke-linecap:round; stroke-width:1.8 }
+  </style>
+  <defs>
+    <marker id="to-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--blue)"/>
+    </marker>
+    <marker id="to-teal" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--teal)"/>
+    </marker>
+  </defs>
+  <rect width="336" height="208" fill="var(--paper)"/>
+  <g class="lines">
+    <!-- Several GPU nodes cooperate on a single training run. -->
+    <g class="blue">
+      <path d="M28 27V15H112V27M56 27V15M84 27V15" fill="none"/>
+      <rect x="48" y="8" width="44" height="13" rx="3"/>
+      <path d="M56 14H60M66 14H70M76 14H80"/>
+      <g id="gpu">
+        <rect x="17" y="27" width="22" height="35" rx="2"/>
+        <rect x="22" y="33" width="12" height="12" rx="1" fill="var(--paper)"/>
+        <path d="M23 52H33M23 56H33"/>
+      </g>
+      <use href="#gpu" x="28"/><use href="#gpu" x="56"/><use href="#gpu" x="84"/>
+    </g>
+    <text x="70" y="82">GPU cluster</text>
+    <path d="M132 44H207" class="blue" marker-end="url(#to-blue)"/>
+    <text class="note" x="169" y="34">Train</text>
+    <!-- A shared representation branches to server and on-device deployment. -->
+    <g class="blue">
+      <path d="M222 20L259 13 222 52 259 58 222 20 259 36 222 52M259 13L296 20 259 58 296 52 259 13M296 20L259 36 296 52" fill="none" stroke-width="1.45"/>
+      <circle cx="222" cy="20" r="6"/><circle cx="222" cy="52" r="6"/>
+      <circle cx="259" cy="13" r="6"/><circle cx="259" cy="36" r="6"/><circle cx="259" cy="58" r="6"/>
+      <circle cx="296" cy="20" r="6"/><circle cx="296" cy="52" r="6"/>
+    </g>
+    <text x="259" y="82">Trained model</text>
+    <g stroke="var(--teal)" fill="none" marker-end="url(#to-teal)">
+      <path d="M232 89V98H77V129"/>
+      <path d="M259 89V129"/>
+    </g>
+    <text class="note" x="111" y="119">Serve</text>
+    <text class="note" x="212" y="119">Compress</text>
+    <g class="teal">
+      <g id="rack">
+        <rect x="34" y="133" width="86" height="18" rx="3"/>
+        <path d="M43 139H70M43 145H70"/>
+        <circle cx="99" cy="142" r="2"/><circle cx="109" cy="142" r="2"/>
+      </g>
+      <use href="#rack" y="22"/>
+      <rect x="235" y="134" width="48" height="40" rx="5"/>
+      <path d="M235 145H228M235 154H228M235 163H228M283 145H290M283 154H290M283 163H290M246 134V129M272 134V129M246 174V179M259 174V179M272 174V179"/>
+      <rect x="245" y="142" width="28" height="24" rx="2" fill="var(--paper)"/>
+      <path d="M251 148H267V160H251ZM259 148V160M251 154H267"/>
+    </g>
+    <text x="77" y="197">Server inference</text>
+    <text x="253" y="197">Edge inference</text>
+  </g>
+</svg>

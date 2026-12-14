@@ -1,0 +1,52 @@
+{% assign topic = include.item %}
+{% assign diagram_url = topic.image | relative_url %}
+<section class="research-topic" id="{{ topic.id }}" aria-labelledby="{{ topic.id }}-title">
+  <h2 id="{{ topic.id }}-title">{{ topic.title | escape }}</h2>
+  <a class="topic-figure" href="{{ diagram_url }}" target="_blank" rel="noopener" title="Open full-size diagram in a new tab">
+    <figure>
+      <img src="{{ diagram_url }}" alt="{{ topic.alt | escape }}"
+           width="336" height="208" decoding="async"{% unless include.first %} loading="lazy"{% endunless %}>
+      <figcaption>{{ topic.caption | escape }}&nbsp;<i class="fas fa-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></figcaption>
+    </figure>
+  </a>
+  <div>
+    <p>{{ topic.description | escape }}</p>
+    {% if include.projects.size > 0 %}
+      <ul class="topic-links" aria-label="Related projects">
+        {% for project in include.projects %}
+          <li><a href="{{ '/project/' | relative_url }}#{{ project.id }}">{{ project.short_title | escape }} <span aria-hidden="true">→</span></a></li>
+        {% endfor %}
+      </ul>
+    {% elsif topic.papers %}
+      {% capture software_links %}
+        {% for name in topic.papers %}
+          {% assign paper = site.data.paper_links[name] %}
+          {% if paper.code %}
+            <li><a href="{{ paper.code | escape }}">{{ name | escape }} on GitHub</a></li>
+          {% endif %}
+        {% endfor %}
+        {% for software in topic.software %}
+          <li><a href="{{ '/code/' | relative_url }}#code-{{ software | escape }}">{{ software | escape }}</a></li>
+        {% endfor %}
+      {% endcapture %}
+      {% assign software_links = software_links | strip %}
+      <div class="project-resources{% if software_links != empty %} project-resources--mixed{% endif %}">
+        {% if software_links != empty %}
+          <span class="tag tag--conference">Paper{% if topic.papers.size > 1 %}s{% endif %}</span>
+        {% endif %}
+        <ul class="topic-links" aria-label="Papers">
+          {% for name in topic.papers %}
+            {% assign paper = site.data.paper_links[name] %}
+            <li><a href="{{ paper.arxiv | default: paper.url | relative_url | escape }}">{{ name | escape }} ({{ paper.venue }} {{ paper.year }})</a></li>
+          {% endfor %}
+        </ul>
+        {% if software_links != empty %}
+          <span class="tag tag--neutral">Software</span>
+          <ul class="topic-links" aria-label="Software">{{ software_links }}</ul>
+        {% endif %}
+      </div>
+      {% assign area = site.data.research | where: "id", topic.area | first %}
+      <a class="topic-area" href="{{ '/research/' | relative_url }}#{{ area.id }}"><span aria-hidden="true">← </span>{{ area.title | escape }}</a>
+    {% endif %}
+  </div>
+</section>

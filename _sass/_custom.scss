@@ -1,278 +1,618 @@
-/* =============================================================
-   AcademicPages 定制样式（hover 无下划线，全局浅蓝背景）
-   - 导航栏 hover 无背景，仅变色
-   - 其他链接 hover 浅科技蓝背景 (#E6F0FF)
-   - 修复 list__item hover 下划线问题
-   ============================================================= */
-
-/* =======================
-   1. 正文字体
-   ======================= */
-body,
-html,
-p,
-.post-content,
-.page__content,
-.main-content {
-  color: #000000 !important;
-  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif !important;
-  line-height: 1.6 !important;
-  font-size: 1rem !important;
+:root {
+  --global-text-color: #172331;
+  --global-link-color: #1a73e8;
+  --global-link-color-hover: #a31f34;
+  --global-link-hover-bg: #e6f0ff;
+  --secondary-text: #475f77;
 }
 
-/* 正文段落两端对齐 */
-.post-content p,
-.page__content p,
-.main-content p {
-  text-align: justify !important;
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --global-link-color: #a8d3ff;
+  --global-link-color-hover: #ffb8c0;
+  --global-link-hover-bg: #303640;
+  --secondary-text: #d1dfef;
+
+  .social-icons i {
+    color: inherit;
+  }
+
+  thead {
+    background-color: var(--global-link-hover-bg);
+  }
 }
 
-/* Publications page list items */
-.publication-list {
-  padding-left: 1.4em;
+/* Type and inline links */
+html, body, .page__content p, .archive p, .page__content li, .sidebar, .sidebar li {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+body, .masthead a, .author__name, h1, h2, h3, h4, h5, h6 {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--global-text-color);
+  margin: 1.25em 0 0.5em;
+}
+
+h1 { font-size: 1.35rem; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 1.05rem; }
+h4, h5, h6 { font-size: 1rem; }
+
+.page__title {
   margin-top: 0;
-  margin-bottom: 1.5em;
-  text-align: justify !important;
-  text-justify: inter-word !important;
+  margin-bottom: 0.65rem;
+  color: var(--global-link-color);
+  line-height: 1.25;
+}
+
+.page__content > h2 {
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.3rem;
+}
+
+.page__content a, .archive a {
+  text-decoration: none;
+  text-underline-offset: 0.16em;
+
+  &:hover, &:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+}
+
+a, .sidebar .author__urls a, .greedy-nav a, .greedy-nav .hidden-links a {
+  color: var(--global-link-color);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+a:hover, a:focus, .sidebar .author__urls a:hover, .masthead a:hover {
+  color: var(--global-link-color-hover);
+  background-color: var(--global-link-hover-bg);
+}
+
+.page__content .topic-figure:hover, .page__content .topic-figure:focus-visible {
+  text-decoration: none;
+}
+
+/* Distinguish links embedded in prose without underlining entire titles. */
+.news-list a, .paper-reference a, .page__content p a {
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .publication-list li > a {
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+[id] {
+  scroll-margin-top: 1rem;
+}
+
+.skip-to-content {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  z-index: 30;
+  padding: 0.6em 1em;
+  background: var(--global-bg-color);
+
+  &:focus {
+    top: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main, .masthead {
+    animation: none;
+  }
+
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
+
+/* Use justification only where the paragraph has enough room for English words. */
+@media (min-width: 601px) {
+  .page__content > p,
+  .research-topic p,
+  .project-card p {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
+  }
+}
+
+/* Header and profile */
+.masthead .greedy-nav a {
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.greedy-nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+.greedy-nav .visible-links a[aria-current] {
+  text-decoration: none;
+
+  &::before {
+    transform: scaleX(1);
+    background-color: currentColor;
+    height: 2px;
+  }
+}
+
+.sidebar, .sidebar p, .sidebar li {
+  line-height: 1.3;
+}
+
+.sidebar .author__name {
+  display: block;
+  font-size: 1.12rem;
+  word-break: keep-all;
+  color: var(--global-text-color);
+}
+
+.sidebar .author__avatar img {
+  height: auto;
+}
+
+.sidebar .author__urls li {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.sidebar .author__urls a {
+  font-size: 1rem;
+}
+
+.author__toggle {
+  display: none;
+}
+
+/* Homepage and news */
+.research-interests {
+  padding-left: 1.2rem;
+}
+
+.selected-papers, .news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.7rem;
+}
+
+.selected-papers li, .news-list li {
+  display: grid;
+  gap: 0.1rem 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.selected-papers li {
+  grid-template-columns: 7rem minmax(0, 1fr);
+}
+
+.news-list li {
+  grid-template-columns: 4.3rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.news-event {
+  display: grid;
+  grid-template-columns: 6.6rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.5rem;
+
+  a { justify-self: start; }
+  .tag { white-space: nowrap; }
+}
+
+.paper-venue, .news-list time {
+  font-size: 0.9rem;
+  line-height: 1.78;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary-text);
+}
+
+.experience-list {
+  list-style: none;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.1rem 1rem;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    line-height: 1.45;
+  }
+
+  span {
+    display: block;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--secondary-text);
+  }
+}
+
+/* One year index covers all publication types. */
+.publication-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-block: 1rem 0.65rem;
+  font-size: 0.9375rem;
+}
+
+.year-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(2.3rem, 1fr));
+  text-align: center;
+  padding-block: 0.4rem;
+  border-block: 1px solid var(--global-border-color);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+
+  a { padding-block: 0.3rem; }
+
+  @media (max-width: 1023px) {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    a { padding-block: 0.625rem; }
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.publication-year {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 1.5rem 0.8rem;
+  border-bottom: 1px solid var(--global-border-color);
+
+  h2 { margin: 0; border: 0; font-size: 1.2rem; }
+  a { font-size: 0.875rem; padding-block: 0.4rem; }
+}
+
+.publication-list {
+  padding: 0;
+  margin-block: 0 1rem;
+  list-style: none;
 }
 
 .publication-list li {
-  display: list-item !important;
-  text-align: justify !important;
-  text-justify: inter-word !important;
-  margin: 0 0 0.75em 0;
-  hyphens: auto;
-  overflow-wrap: break-word;
+  margin-bottom: 1.3rem;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
-/* =======================
-   2. 页面标题 / h1~h6
-   ======================= */
-.post-title,
-.page-title {
-  color: #1A73E8 !important;
-  font-weight: 600 !important;
-  font-size: 1.2rem !important;
-  line-height: 1.3 !important;
-  margin-top: 1.2rem;
-  margin-bottom: 0.6rem;
+/* Shared labels for publications, software and courses. */
+@mixin label-colors($ink, $fill, $dark-ink, $dark-fill) {
+  color: $ink;
+  background-color: $fill;
+  box-shadow: inset 0 0 0 1px rgba($ink, 0.10);
+
+  html[data-theme="dark"] & {
+    color: $dark-ink;
+    background-color: $dark-fill;
+    box-shadow: inset 0 0 0 1px rgba($dark-ink, 0.15);
+  }
 }
 
-h1 { color: #1A73E8 !important; font-weight: 600; font-size: 1.2rem !important; margin-top:1.1rem; margin-bottom:0.5rem; }
-h2 { color: #1A73E8 !important; font-weight: 600; font-size: 1.18rem !important; margin-top:1.05rem; margin-bottom:0.5rem; }
-h3 { color: #1A73E8 !important; font-weight: 600; font-size: 1.16rem !important; margin-top:1rem; margin-bottom:0.45rem; }
-h4 { color: #1A73E8 !important; font-weight: 600; font-size: 1.12rem !important; margin-top:0.95rem; margin-bottom:0.4rem; }
-h5 { color: #1A73E8 !important; font-weight: 600; font-size: 1.08rem !important; margin-top:0.9rem; margin-bottom:0.35rem; }
-h6 { color: #1A73E8 !important; font-weight: 600; font-size: 1rem !important; margin-top:0.85rem; margin-bottom:0.3rem; }
-
-/* =======================
-   3. 链接样式（全局）
-   ======================= */
-a {
-  color: #1A73E8 !important;
-  text-decoration: none !important;
-  transition: all 0.25s ease !important;
-  background-color: transparent !important;
-}
-
-/* hover 效果：全站链接统一浅蓝背景 */
-a:hover,
-a:focus,
-.archive__item-title a:hover,
-.archive__item-title a:focus,
-.sidebar a:hover {
-  color: #A31F34 !important;
-  background-color: #E6F0FF !important; /* 调深版浅蓝 */
-  text-decoration: none !important;
-}
-
-/* =======================
-   4. Sidebar 样式
-   ======================= */
-.sidebar,
-.sidebar p,
-.sidebar li {
-  font-size: 1rem !important;
-  line-height: 1.25;
-  color: #000000 !important;
-  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif !important;
-}
-
-.sidebar a {
-  color: #1A73E8 !important;
-  text-decoration: none !important;
-  transition: color 0.25s ease;
-}
-
-/* =======================
-   5. Profile 图片样式
-   ======================= */
-.author-profile img,
-.profile-picture img,
-.author-profile .avatar,
-.profile-picture img.avatar {
-  border-radius: 0 !important;
-  border: none !important;
-  box-shadow: none !important;
-  background: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-/* =======================
-   6. Masthead 导航栏
-   ======================= */
-.masthead a,
-.masthead .masthead__menu a,
-.masthead .masthead__menu-item a {
-  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif !important;
-  font-size: 1.2rem !important;
-  font-weight: 600 !important;
-  color: #1A73E8 !important;
-  text-decoration: none !important;
-}
-
-/* 导航栏 hover：仅变红，不加背景 */
-.masthead a:hover,
-.masthead .masthead__menu a:hover,
-.masthead .masthead__menu-item a:hover {
-  color: #A31F34 !important;
-  background-color: transparent !important;
-  text-decoration: none !important;
-}
-
-/* =======================
-   7. 修复 list__item hover 标题下划线问题（关键）
-   ======================= */
-.list__item:hover .archive__item-title a,
-.list__item:hover .archive__item-title a:hover {
-  text-decoration: none !important;
-}
-
-/* =======================
-   8. 项目/代码卡片布局（左图右文）
-   ======================= */
-.project-card {
-  display: flex;
-  align-items: center;
-  margin-bottom: 2em;
-  padding: 1em;
-  border: 1px solid var(--global-border-color);
+.paper-type, .paper-status, .tag {
+  display: inline-block;
+  vertical-align: 0.09em;
+  line-height: 1.45;
+  font-size: 0.8rem;
+  font-weight: 600;
   border-radius: 4px;
+  padding: 0.1em 0.5em;
+  max-width: 100%;
 }
 
-.project-card img {
+.publication-list .paper-type, .publication-list .paper-status, .publication-list .tag {
+  margin-right: 0.2rem;
+}
+
+/* Keep the venue abbreviation and publication type together on narrow screens. */
+.paper-type {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 0;
+  font-weight: 500;
+
+  > * { padding: 0.1em 0.5em; }
+
+  .paper-abbr {
+    @include label-colors(#773059, #f7e5f0, #ffd0e7, #532b42);
+    cursor: help;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    border-bottom: 0;
+    border-radius: 4px 0 0 4px;
+  }
+}
+
+.paper-type--conference, .tag--conference, .tag--undergraduate {
+  @include label-colors(#184f99, #e5efff, #c2dcff, #213b60);
+}
+
+.paper-type--journal, .tag--journal, .tag--graduate, .tag--green {
+  @include label-colors(#0c604c, #daf3ea, #a4f2d5, #153f35);
+}
+
+.paper-status--accepted { @include label-colors(#973d13, #ffe9db, #ffd2af, #562e1d); }
+.paper-status--early { @include label-colors(#125d75, #ddf3fa, #ade7fa, #173f50); }
+.tag--award { @include label-colors(#735000, #ffefbd, #ffe698, #51401b); }
+.tag--nomination { @include label-colors(#6f5840, #f5efe5, #f3dfc8, #403b34); }
+.tag--invited { @include label-colors(#623a92, #f0e8ff, #e6d4ff, #43305f); }
+.tag--amber { @include label-colors(#7d4b04, #fff0c9, #ffdf96, #503815); }
+.tag--coral { @include label-colors(#963525, #ffe7e0, #ffc5af, #562b23); }
+.tag--neutral { @include label-colors(#435269, #edeff4, #dee6f2, #303945); }
+
+.paper-title { font-weight: 600; }
+.publication-list [id^="paper-"] { scroll-margin-top: 4rem; }
+
+.paper-authors, .paper-reference {
   display: block;
-  width: 250px;
-  height: auto;
-  margin-right: 1.5em;
-  flex-shrink: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
-.project-card__content {
-  flex: 1;
+.paper-authors { margin-top: 0.16rem; }
+.paper-reference { color: var(--secondary-text); }
+.paper-doi { display: inline-block; max-width: 100%; }
+
+/* Software */
+.project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 1.5rem;
+  padding-block: 1.15rem;
+  border-top: 1px solid var(--global-border-color);
+  overflow-wrap: anywhere;
+
+  &:first-child { border-top: 0; padding-top: 0.5rem; }
+  h2 { padding: 0; margin: 0; border: 0; }
+  p { grid-column: 1; margin: 0; }
+  .topic-links { grid-column: 1 / -1; }
+
+  img {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    width: 10rem;
+    height: 6rem;
+    object-fit: contain;
+    margin: 0;
+  }
 }
 
-.project-card__content h3 {
-  margin-top: 0 !important;
-}
-
-.project-card__content p {
-  margin: 0.5em 0 0;
-}
-
-/* =======================
-   9. Research 方向卡片布局（左图右文）
-   ======================= */
-.research-direction {
+.project-card__heading {
   display: flex;
   align-items: center;
-  margin-bottom: 2em;
-  padding: 1em;
-  border: 1px solid var(--global-border-color);
-  border-radius: 4px;
+  align-self: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
 }
 
-.research-direction .research-img {
-  width: 200px;
-  height: auto;
-  margin-right: 1.5em;
-  flex-shrink: 0;
+html[data-theme="dark"] .project-card img {
+  padding: 0.4rem;
+  border-radius: 5px;
+  background-color: #f7f9fc;
 }
 
-.research-direction .research-info {
-  flex: 1;
+/* Research and Projects */
+.research-topic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--global-border-color);
+
+  h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--global-text-color);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: em(640px)) {
+    grid-template-columns: minmax(16.5rem, 38%) minmax(0, 1fr);
+    row-gap: 0.5rem;
+
+    .topic-figure {
+      grid-area: 1 / 1 / 3 / 2;
+      align-self: center;
+    }
+
+    h2 {
+      align-self: end;
+    }
+  }
 }
 
-.research-direction .research-info h3 {
-  margin-top: 0 !important;
+.topic-figure {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  justify-self: center;
+
+  figure {
+    display: block;
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    height: auto;
+    margin: 0;
+  }
+
+  figcaption {
+    margin: 0.4rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--topic-caption-color, #42566f);
+  }
+
+  i {
+    font-size: 0.75em;
+  }
+
+  &:hover,
+  &:focus {
+    background-color: transparent;
+
+    figcaption {
+      color: inherit;
+    }
+  }
 }
 
-.research-direction .research-info p {
-  margin: 0.5em 0 0;
+html[data-theme="dark"] .topic-figure {
+  --topic-caption-color: #c1cede;
 }
 
-/* =======================
-   10. Reduce list/card title sizes to match body text
-   ======================= */
-.research-direction h3 {
-  font-size: 1rem !important;
+.project-index,
+.topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.2rem;
+
+    @media (pointer: coarse) {
+      padding-block: 0.625rem;
+    }
+  }
 }
 
-.project-card h3 {
-  font-size: 1rem !important;
+.project-index {
+  margin-bottom: 0.75rem;
 }
 
-.archive__item-title {
-  font-size: 1rem !important;
+.project-resources--mixed {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.1rem 0.9rem;
+
+  .tag { justify-self: start; }
 }
 
-/* =======================
-   11. Mobile responsive styles
-   ======================= */
-@media (max-width: 1024px) {
+/* Move the author profile above the content on smaller screens. */
+@media (max-width: em($large - 1px)) {
+  .sidebar {
+    margin-bottom: 1.5rem;
+  }
 
-  /* 导航栏：压缩间距并交给 greedy-nav 收纳 */
+  .sidebar > [itemscope] {
+    display: grid;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    align-items: center;
+  }
+
+  .sidebar .author__avatar {
+    display: block;
+    width: 100%;
+  }
+
+  .sidebar .author__content {
+    padding: 0;
+  }
+
+  .sidebar .author__urls-wrapper {
+    grid-column: 1 / -1;
+  }
+
+  .sidebar .author__urls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 0.75rem;
+  }
+
+  .sidebar .author__urls a {
+    display: flex;
+    align-items: center;
+    min-height: 2.25rem;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+
+  .sidebar .icon-pad-right {
+    flex: none;
+    padding: 0;
+  }
+}
+
+@media (min-width: em($small)) and (max-width: em($medium - 1px)) {
+  .sidebar .author__urls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: em($medium)) and (max-width: em($large - 1px)) {
+  .sidebar > [itemscope] {
+    grid-template-columns: 6.25rem minmax(0, 1fr) 18rem;
+  }
+
+  .sidebar .author__urls-wrapper {
+    grid-column: 3;
+  }
+}
+
+@media (max-width: em($x-large - 1px)) {
+  /* Let the menu handle links that no longer fit. */
   .masthead__inner-wrap {
     padding: 0 0.75em;
-  }
-
-  .greedy-nav {
-    min-width: 0;
-  }
-
-  .greedy-nav .visible-links {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-  }
-
-  .greedy-nav .visible-links .masthead__menu-item--lg {
-    flex: 0 1 auto;
-    min-width: 0;
-  }
-
-  .greedy-nav .visible-links .masthead__menu-item {
-    white-space: nowrap;
   }
 
   .greedy-nav .visible-links a {
     margin: 0 0.45rem;
   }
 
-  .masthead a,
-  .masthead .masthead__menu a,
-  .masthead .masthead__menu-item a {
-    font-size: 1rem !important;
+  .masthead .greedy-nav a {
+    font-size: 1rem;
     line-height: 1.25;
-  }
-
-  .greedy-nav button {
-    height: 2rem;
-    padding: 0 0.65rem;
-    color: #1A73E8;
-    background: transparent;
-    border: 1px solid var(--global-border-color);
-    border-radius: 4px;
   }
 
   .greedy-nav .hidden-links {
@@ -280,104 +620,9 @@ a:focus,
     max-width: min(18rem, calc(100vw - 1.5rem));
   }
 
-  .greedy-nav .hidden-links a {
-    padding: 0.65rem 0.85rem;
-    font-size: 0.95rem !important;
-  }
-
-  /* 作者区域：左列（头像+作者信息），右列（链接纵向） */
-  /* 使用 grid 实现：avatar 占左上，content 占左下，urls 占右侧整列 */
-  .sidebar div[itemscope] {
-    display: grid !important;
-    grid-template-columns: auto 1fr;
-    grid-template-rows: auto auto;
-    gap: 0 1em;
-  }
-
-  .sidebar .author__avatar {
-    grid-column: 1;
-    grid-row: 1;
-    display: block !important;
-    width: auto !important;
-    text-align: center;
-    vertical-align: top !important;
-  }
-
-  .sidebar .author__avatar img {
-    max-width: 100px;
-  }
-
-  .sidebar .author__content {
-    grid-column: 1;
-    grid-row: 2;
-    display: block !important;
-    text-align: left;
-    padding: 0 !important;
-  }
-
-  .sidebar .author__content .author__name,
-  .sidebar .author__content .author__bio {
-    text-align: left !important;
-  }
-
-  .sidebar .author__urls-wrapper {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    display: block !important;
-    vertical-align: top !important;
-    align-self: start;
-  }
-
-  .sidebar .author__urls {
-    display: block !important;
-  }
-
-  .sidebar .author__urls li,
-  .sidebar .author__urls.social-icons li {
-    white-space: normal;
-    font-size: 0.8rem !important;
-    line-height: 1.3 !important;
-  }
-
-  .sidebar .author__urls a,
-  .sidebar .author__urls.social-icons a {
-    font-size: 0.8rem !important;
-  }
-
-  .sidebar .author__urls i,
-  .sidebar .author__urls .fa-fw,
-  .sidebar .author__urls .ai-fw,
-  .sidebar .author__urls .icon-pad-right {
-    font-size: 0.7rem !important;
-    width: 0.9em !important;
-    text-align: center !important;
-  }
-
-  .sidebar .author__urls .icon-pad-right {
-    margin-right: 0.15em !important;
-  }
-
-  /* Research/Project 卡片：上图下文 */
-  .research-direction,
-  .project-card {
-    flex-direction: column !important;
-    align-items: center;
-    margin-bottom: 1.5em;
-    padding: 0.85em;
-  }
-
-  .research-direction .research-img,
-  .project-card img {
-    width: 100% !important;
-    max-width: 260px;
-    margin-right: 0 !important;
-    margin-bottom: 0.85em;
-  }
-
-  /* Publications：长条目允许换行 */
-  .page__content p,
-  .publication-list li {
-    overflow-wrap: break-word;
+  .masthead .greedy-nav .hidden-links a {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
   }
 }
 
@@ -388,56 +633,6 @@ a:focus,
     padding-left: 0.85em;
     padding-right: 0.85em;
   }
-
-  .post-content p,
-  .page__content p,
-  .main-content p,
-  .publication-list,
-  .publication-list li {
-    text-align: left !important;
-    text-justify: auto !important;
-  }
-
-  .publication-list {
-    padding-left: 1.1em;
-    line-height: 1.5;
-  }
-
-  .publication-list li {
-    margin-bottom: 0.65em;
-    overflow-wrap: anywhere;
-  }
-
-  .experience-table,
-  .experience-table tbody,
-  .experience-table tr,
-  .experience-table td {
-    display: block;
-    width: 100%;
-  }
-
-  .experience-table {
-    border: 0;
-    font-size: 0.95rem;
-  }
-
-  .experience-table tr {
-    margin-bottom: 0.75em;
-    padding: 0.65em 0.75em;
-    border: 1px solid var(--global-border-color);
-    border-radius: 4px;
-  }
-
-  .experience-table td {
-    padding: 0.1em 0;
-    border: 0;
-  }
-
-  .experience-table td::before {
-    content: attr(data-label) ": ";
-    font-weight: 600;
-    color: #1A73E8;
-  }
 }
 
 @media (max-width: 480px) {
@@ -446,51 +641,168 @@ a:focus,
     padding: 0 0.65em;
   }
 
-  .masthead a,
-  .masthead .masthead__menu a,
-  .masthead .masthead__menu-item a {
-    font-size: 0.95rem !important;
+  .masthead .greedy-nav a {
+    font-size: 0.95rem;
+  }
+}
+
+/* On inner pages keep the article close to the top of the phone viewport. */
+@media (max-width: em($medium - 1px)) {
+  .sidebar:has(.author--inner) {
+    margin-bottom: 1rem;
   }
 
-  .sidebar div[itemscope] {
-    display: block !important;
+  .sidebar .author--inner {
+    grid-template-columns: 2.65rem minmax(0, 1fr) auto;
+    column-gap: 0.65rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--global-border-color);
+
+    .author__avatar img {
+      width: 100%;
+      height: 3rem;
+      border-radius: 5px;
+      object-fit: cover;
+      object-position: 50% 22%;
+    }
+
+    .author__name { font-size: 1rem; }
+    .author__content p { display: none; }
+
+    .author__toggle:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 2.75rem;
+      padding: 0;
+      background: none;
+      border: 0;
+      color: var(--global-link-color);
+      font: inherit;
+      font-size: 0.875rem;
+      cursor: pointer;
+
+      &::after {
+        content: "";
+        width: 0.4rem;
+        height: 0.4rem;
+        border: solid currentColor;
+        border-width: 0 1.5px 1.5px 0;
+        transform: rotate(45deg);
+        margin: 0 0.2rem 0.2rem 0;
+      }
+
+      &[aria-expanded="true"]::after {
+        transform: rotate(225deg);
+        margin-bottom: -0.2rem;
+      }
+
+      &[aria-expanded="false"] + .author__urls-wrapper {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .experience-list li, .selected-papers li {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .sidebar .author__avatar {
-    float: left;
-    margin-right: 0.85em !important;
-    margin-bottom: 0.35em !important;
+  .publication-summary strong { flex-basis: 100%; }
+
+  .publication-list li > a, .paper-title {
+    display: block;
+    margin-top: 0.18rem;
   }
 
-  .sidebar .author__avatar img {
-    max-width: 84px;
+  .news-list li {
+    grid-template-columns: 3.9rem minmax(0, 1fr);
+    column-gap: 0.4rem;
   }
 
-  .sidebar .author__content {
-    min-height: 84px;
+  .news-event {
+    grid-template-columns: 5.9rem minmax(0, 1fr);
+    column-gap: 0.4rem;
+    font-size: 0.9375rem;
   }
 
-  .sidebar .author__urls-wrapper {
-    clear: both;
-    margin-top: 0.75em;
-  }
-
-  .sidebar .author__urls li,
-  .sidebar .author__urls.social-icons li,
-  .sidebar .author__urls a,
-  .sidebar .author__urls.social-icons a {
-    font-size: 0.9rem !important;
-    line-height: 1.35 !important;
-  }
-
-  .research-direction,
   .project-card {
-    margin-bottom: 1.25em;
-    padding: 0.75em;
+    column-gap: 0.75rem;
+    p { grid-column: 1 / -1; }
+    img { grid-row: 1; width: 7.5rem; height: 3rem; }
+  }
+}
+
+@media (max-width: 480px) {
+  .project-card__heading { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 375px) {
+  .news-list time { font-size: 0.8125rem; }
+  .news-list li { grid-template-columns: 3.4rem minmax(0, 1fr); }
+  .news-event { grid-template-columns: 5.5rem minmax(0, 1fr); font-size: 0.875rem; }
+  .news-event .tag { font-size: 0.75rem; }
+}
+
+@media (max-width: 349px) {
+  .news-event { display: block; }
+}
+
+.topic-area {
+  display: inline-block;
+  font-size: 0.875rem;
+  margin-top: 0.35rem;
+}
+
+/* Teaching */
+.course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  align-items: baseline;
+}
+
+.course-period {
+  color: var(--secondary-text);
+  font-size: 0.925rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.course-list {
+  max-width: 54rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+    margin-bottom: 1.125rem;
+    line-height: 1.4;
   }
 
-  .research-direction .research-img,
-  .project-card img {
-    max-width: 230px;
+  @media (min-width: 540px) {
+    li {
+      grid-template-columns: minmax(0, 1fr) 10.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .course-period { grid-area: 1 / 2; }
   }
+
+  @media (min-width: em($x-large)) {
+    li { grid-template-columns: minmax(0, 1fr) 20.5rem 10.5rem; }
+    .course-tags {
+      display: grid;
+      grid-template-columns: 13rem 1fr;
+      justify-items: start;
+    }
+    .course-period { grid-area: auto; }
+  }
+}
+
+@media (max-width: 359px) {
+  .course-tags .tag { font-size: 0.75rem; }
 }

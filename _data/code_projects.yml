@@ -1,8 +1,40 @@
-- title: "CIMFlow"
-  image: "/images/cimflow.svg"
-  links:
-    - label: "GitHub Repository"
-      url: "https://github.com/BUAA-CI-LAB/CIMFlow"
-    - label: "Project Website"
-      url: "https://www.cimflow.org/"
-  description: "An integrated framework for systematic design and evaluation of digital Computing-in-Memory (CIM) architectures."
+- paper: CIMFlow
+  purpose: Compiler & Simulator
+  accent: amber
+  image: /images/cimflow.svg
+  description: >-
+    Compile a neural network for a digital compute-in-memory accelerator and
+    simulate its execution. The tutorial walks through a complete run and
+    shows how to compare hardware configurations.
+  example: /tree/main/tutorial
+  example_label: Quick-start tutorial
+  website: https://www.cimflow.org/
+
+- title: EmbodiRun
+  purpose: Robot Deployment
+  accent: green
+  repository: https://github.com/BUAA-CI-LAB/EmbodiRun
+  image: /images/embodirun.png
+  description: >-
+    Connect an embodied AI model to a physical robot or a simulator.
+    One configuration file specifies the model, the computing platform
+    and how observations and actions pass between the model and the robot.
+  example: "#quick-start-and-recipes"
+  example_label: Quick start
+  website: https://embodirun.readthedocs.io/
+  website_label: Documentation
+
+- title: EmbodiInfer
+  purpose: Model Inference
+  accent: coral
+  repository: https://github.com/BUAA-CI-LAB/EmbodiInfer
+  image: /images/embodiinfer.svg
+  description: >-
+    Run inference for robotic manipulation and navigation models. EmbodiInfer
+    batches requests from multiple environments so that researchers can
+    evaluate policies and collect experience for reinforcement learning
+    in parallel.
+  example: "#quick-start"
+  example_label: Quick start
+  website: https://embodiinfer.readthedocs.io/
+  website_label: Documentation

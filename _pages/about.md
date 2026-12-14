@@ -1,7 +1,13 @@
 ---
 permalink: /
 title: "Prof. Jianlei Yang @ Beihang University"
+description: "Jianlei Yang leads the Computational Intelligence Lab at Beihang University. Explore his research, selected papers, software and teaching."
 author_profile: true
+selected_papers:
+  - GSpad
+  - EcoVLA
+  - RLinf
+  - CIMFlow
 redirect_from:
   - /about/
   - /about.html
@@ -9,22 +15,34 @@ redirect_from:
 
 I am a Professor at Beihang University. My research focuses on intelligent computing systems, emerging computer architectures, and ML/AI infrastructure. I lead the Computational Intelligence research group (CI-Lab) in Beihang University. Our group is dedicated to advancing the frontiers of intelligent computing through innovative research and development. We explore a wide range of topics including machine learning systems, large language model (LLM) infrastructure, and systems for embodied intelligence.
 
-## Education and Work Experience
-
-{% include experience-table.html %}
-
 ## Research Interests
 
-- Intelligent computing systems and architectures
-- ML/LLM systems and infrastructure
-- Systems for embodied intelligence
+<ul class="research-interests">
+  {% for area in site.data.research %}
+    <li><a href="{{ '/research/' | relative_url }}#{{ area.id }}">{{ area.title | escape }}</a></li>
+  {% endfor %}
+</ul>
+
+## Selected Publications
+
+<ul class="selected-papers">
+  {% for id in page.selected_papers %}
+    {% assign paper = site.data.paper_links[id] %}
+    <li>
+      <span class="paper-venue">{% include venue-tag.html paper=paper %}</span>
+      <div>
+        <a href="{{ paper.url | relative_url | escape }}">{{ paper.title | escape }}</a>
+        {% if paper.arxiv %} · <a href="{{ paper.arxiv }}" aria-label="{{ id }} on arXiv">arXiv</a>{% endif %}
+        {% if paper.code %} · <a href="{{ paper.code }}" aria-label="{{ id }} source code">Code</a>{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>
 
 ## Recent News
 
-- [2026.04] One paper accepted by *ACL 2026*.
-- [2026.01] One paper accepted by *AAAI 2026*.
-- [2025.11] Invited talk on *CCF DAC 2025*.
-- [2025.10] One journal paper accepted by *TC*.
-- [2025.09] One journal paper accepted by *TCAD*, and 1 conference paper accepted by *ICCD*.
-- [2025.08] Our LLM research project is approved by NSFC funding.
-- [2025.06] One Paper accepted by *DAC 2025*.
+{% include news.html limit=5 %}
+
+## Education and Work Experience
+
+{% include experience-list.html %}

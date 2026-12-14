@@ -1,59 +1,40 @@
 # AGENTS.md
 
-Jekyll-based academic personal website (fork of Academic Pages / Minimal Mistakes). Serves as a static portfolio site — no server-side logic, no DB, no CI, no tests.
+Jianlei Yang’s academic homepage is a static Jekyll site. The templates are adapted from Academic Pages and Minimal Mistakes.
 
-## Quick Agent Guide
+## Local workflow
 
-- **Run locally:** `bundle install` then `./preview.sh start` (dev server at http://localhost:4000).
-- **Production build:** `./build.sh`.
-- **Restart required:** Changes to `_config.yml` require restarting the server; Markdown and layout edits reload automatically.
-- **Docker:** Use `chmod -R 777 . && docker compose up` for containerized dev when needed.
-- **Assets:** `npm run uglify` or `npm run build:js` after editing `assets/js/_main.js`.
-- **Don't edit generated site:** Never modify files under `_site/` — edit source under the project root (`_pages/`, `_teaching/`, `_data/`, `_includes/`, etc.).
-
-## Where to look (important files)
-
-- **Site config:** `_config.yml` — site settings and collections.
-- **Navigation:** `_data/navigation.yml` — header menu structure.
-- **Collections/content:** `_pages/` and `_teaching/`.
-- **Layouts & includes:** `_layouts/` and `_includes/` — templates used by pages.
-- **Styles:** `_sass/_custom.scss` overrides theme defaults; change `site_theme` in `_config.yml` to swap themes.
-- **Assets & images:** `assets/` and `images/`.
-
-## Architecture notes
-
-- **Collections:** `teaching` is defined (directory `_teaching/`); other content types use `_pages/` with frontmatter-driven layouts.
-
-## Useful commands
+Run commands from the repository root. Use Ruby 3.3.x with Bundler. The exact Ruby version is in `.ruby-version`.
 
 ```bash
-# first-time setup
-bundle install
-
-# run local server
+./setup.sh
 ./preview.sh start
-
-# production build
 ./build.sh
-
-# docker-based dev
-chmod -R 777 . && docker compose up
-
-# rebuild/minify JS (if edited)
-npm run build:js
 ```
 
-## Project quirks / gotchas
+- The preview serves <http://localhost:4000/> from `local/preview/`. Use `./preview.sh status`, `./preview.sh logs` and `./preview.sh stop` to manage it. Run `./preview.sh restart` after changing `_config.yml`.
+- `./build.sh` builds and checks the production site in `_site/`. Edit the sources and leave both output directories to Jekyll.
+- For a container preview, use `docker compose up --build` with port 4000 available.
 
-- MathJax: use `$$...$$` or `\\[...\\]` — single `$...$` does not work.
-- The `Gemfile` includes `github-pages` pinning; prefer using that for local previews consistent with GitHub Pages.
-- No automated tests or linters are configured; manual checks are expected.
+## Where to edit
 
-## Links & references
+- `_config.yml` contains site and author settings. `_data/navigation.yml` defines the header menu. `_data/profiles.yml` maps author links to sidebar labels and icons and supplies the homepage’s structured data.
+- `_pages/` contains the main pages. Edit structured entries in `_data/` and course records in `_teaching/`.
+- Edit `_pages/papers.json` and run `python3 scripts/generate_publications_md.py` to regenerate `_pages/publications.md` and `_data/paper_links.json`. Review all three files together.
+- News on the homepage, archive and RSS feed comes from `_data/news.yml`. Software entries live in `_data/code_projects.yml`.
+- Edit Liquid templates in `_layouts/` and `_includes/`. Site-specific styles live in `_sass/_custom.scss`. The Sass entry point is `assets/css/main.scss`.
+- Research and Projects share `_includes/research-topic.html` and SVG diagrams in `images/topics/`.
 
-- Project README: [README.md](README.md)
-- Contribution guidance: [CONTRIBUTING.md](CONTRIBUTING.md)
-- Claude-specific notes: [CLAUDE.md](CLAUDE.md)
+## JavaScript
 
----
-This file is intended to give quick, actionable instructions to AI coding agents and contributors. For more context, inspect the files linked above.
+For JavaScript work use the Node.js version in `.nvmrc`. Install dependencies with `./setup.sh --js`. After editing `assets/js/_main.js` or `assets/js/plugins/navigation.js`, rebuild the tracked bundle.
+
+```bash
+source scripts/env.sh
+npm run build:js
+node --check assets/js/main.min.js
+```
+
+Keep `Gemfile.lock` and `package-lock.json` with their dependency changes. The checks in [build.yml](.github/workflows/build.yml) cover generated publications, the JavaScript bundle and production builds at the root and under `/faculty`. Check visual changes in a browser on phones, tablets and desktops in both light and dark modes.
+
+See [README.md](README.md) for environment setup and [CODEX.md](CODEX.md) for content sources and verification details.

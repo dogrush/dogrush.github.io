@@ -1,8 +1,10 @@
-Contributions are welcome! 
+# Updating Jianlei Yang’s homepage
 
-Please add issues and make pull requests. There are no stupid questions. All ideas are welcome. This is a volunteer project. Be excellent to each other.
+Use [README.md](README.md) for local setup and [CODEX.md](CODEX.md) to find the source of a page.
 
-Bug reports and feature requests to the template  should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
+- Edit Jekyll sources and keep generated preview and production directories out of Git.
+- Check dates, names, publication status and links against the original sources. Keep existing paper and project IDs stable when updating a title.
+- After editing the bibliography, run `python3 scripts/generate_publications_md.py`. Include the source JSON, generated Markdown and paper link index in the change.
+- After editing the navigation plugin or main script, run `npm run build:js` and include `assets/js/main.min.js`.
 
-Fork from master and go from there. Remember that this repository is intended to remain a generic, ready-to-fork template that demonstrates the features of academicpages.
-
+Run `./build.sh` before submitting changes. For visual updates, check the affected pages at phone, tablet and desktop widths in both themes. Mention the pages and checks in the pull request.

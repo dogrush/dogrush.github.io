@@ -1,46 +1,16 @@
-/* ==========================================================================
-   MIXINS
-   ========================================================================== */
-
-%tab-focus {
-  /* Default*/
-  outline: thin dotted $warning-color;
-  /* Webkit*/
-  outline: 5px auto $warning-color;
-  outline-offset: -2px;
+// Retain the original em-based breakpoints when the default font size changes.
+@function em($width) {
+  @return $width / 16px * 1em;
 }
 
-/*
-   em function
-   ========================================================================== */
+@mixin container {
+  max-width: $large;
+  margin-inline: auto;
 
-@function em($target, $context: $doc-font-size) {
-  @return ($target / $context) * 1em;
+  @media (min-width: em($x-large)) {
+    max-width: $x-large;
+  }
 }
-
-
-/*
-   Bourbon clearfix
-   ========================================================================== */
-
-/*
-  * Provides an easy way to include a clearfix for containing floats.
-  * link http://cssmojo.com/latest_new_clearfix_so_far/
-  *
-  * example scss - Usage
-  *
-  * .element {
-  *   @include clearfix;
-  * }
-  *
-  * example css - CSS Output
-  *
-  * .element::after {
-  *   clear: both;
-  *   content: "";
-  *   display: table;
-  * }
-*/
 
 @mixin clearfix {
   clear: both;
@@ -50,4 +20,26 @@
     content: "";
     display: table;
   }
+}
+
+// Twelve columns with a quarter-column gutter between adjacent columns.
+@mixin page-columns($sidebar-columns, $indent, $right-margin) {
+  $gutter: 0.25;
+  $total: 12 + 11 * $gutter;
+  $step: percentage((1 + $gutter) / $total);
+  $gap: percentage($gutter / $total);
+
+  .sidebar {
+    float: left;
+    width: $sidebar-columns * $step - $gap;
+    margin-right: $gap;
+  }
+
+  .page, .archive {
+    float: right;
+    width: 100% - $sidebar-columns * $step;
+    padding-left: $indent * $step;
+  }
+
+  .page { padding-right: $right-margin * $step; }
 }

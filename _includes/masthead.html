@@ -1,24 +1,18 @@
-{% include base_path %}
-
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary">
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ base_path }}/">{{ site.title }}</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></li>
           {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-            {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+            <li class="masthead__menu-item"><a href="{{ link.url | relative_url | escape }}"{% if page.url == link.url %} aria-current="page"{% elsif page.collection == "teaching" and link.url == "/teaching/" %} aria-current="location"{% endif %}>{{ link.title | escape }}</a></li>
           {% endfor %}
         </ul>
-        <button class="greedy-nav__toggle hidden" type="button" aria-label="Open navigation menu">
+        <button class="greedy-nav__toggle hidden" type="button" aria-label="More navigation links"
+                aria-controls="site-nav-more" aria-expanded="false">
           <i class="fa fa-bars" aria-hidden="true"></i>
         </button>
-        <ul class="hidden-links hidden"></ul>
+        <ul class="hidden-links hidden" id="site-nav-more"></ul>
       </nav>
     </div>
   </div>

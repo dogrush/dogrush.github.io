@@ -1,363 +1,86 @@
 # Jianlei Yang's Homepage
 
-Jianlei Yang 个人学术主页代码库，基于 Jekyll + Academic Pages / Minimal Mistakes 构建，用于维护个人简介、研究方向、论文列表、项目、代码、教学和新闻页面。
-
-网站是静态站点，没有后端服务、数据库或前端框架。源码主要位于 `_pages/`、`_teaching/`、`_layouts/`、`_includes/`、`_sass/`、`assets/` 和 `images/`，构建结果输出到 `_site/`。
-
-## 项目结构
-
-```text
-.
-|-- _config.yml              # Jekyll、站点信息、作者信息、插件和集合配置
-|-- _data/                   # 导航、界面文案和页面结构化数据
-|-- _pages/                  # About、Research、Publications、Projects、Code、News 等页面
-|-- _teaching/               # Teaching 集合内容
-|-- _layouts/                # 页面布局模板
-|-- _includes/               # 头部、导航、侧栏、SEO、页脚等片段
-|-- _sass/                   # 主题样式与自定义 SCSS
-|-- assets/                  # CSS、JS、字体和前端资源
-|-- images/                  # 头像、favicon、研究和项目插图
-|-- scripts/                 # 论文页面生成脚本
-|-- _site/                   # Jekyll 生成结果，不要手工编辑
-|-- preview.sh               # 本地后台预览辅助脚本
-|-- build.sh                 # 生产构建与检查脚本
-|-- CODEX.md                 # 维护者/开发者详细说明
-`-- CHECK.md                 # 当前代码库体检报告
-```
-
-## 环境要求
-
-- Ruby 与 Bundler
-- Jekyll / GitHub Pages 相关 gems，通过 `Gemfile` 安装
-- Node.js / npm，仅在修改 `assets/js/_main.js` 后重新构建压缩 JS 时需要
-- Git，用于拉取、提交和同步代码
-
-Windows 用户建议使用 WSL 作为本地开发环境。也就是说，在 Windows 上安装 VS Code，但在 WSL/Linux 终端中运行 Ruby、Bundler、Jekyll、Git 和本项目脚本。
-
-## Windows 本地开发环境
-
-推荐工具：
-
-- Visual Studio Code
-- WSL 2，建议安装 Ubuntu
-- Git
-- Ruby、Bundler
-- Node.js / npm
-- VS Code 扩展：WSL、Markdown All in One、YAML
-- 可选：Codex 或其他 AI coding 工具，用于辅助阅读、修改、检查和构建
-
-### 1. 安装 VS Code
-
-可以在 Windows 中使用安装包安装 VS Code，也可以在 PowerShell 或 Windows Terminal 中使用 `winget`：
-
-```powershell
-winget install Microsoft.VisualStudioCode
-```
-
-建议安装这些 VS Code 扩展：
-
-- WSL
-- Markdown All in One
-- YAML
-
-### 2. 安装 WSL
-
-在 Windows PowerShell 或 Windows Terminal 中运行：
-
-```powershell
-wsl --install
-```
-
-安装完成后重启电脑，并按提示创建 Ubuntu 用户。之后进入 WSL：
-
-```powershell
-wsl
-```
-
-更新 Ubuntu 软件源：
-
-```bash
-sudo apt update
-sudo apt upgrade
-```
-
-### 3. 安装 Git、Ruby 和 Bundler
-
-在 WSL 中安装基础工具：
-
-```bash
-sudo apt install git ruby-full build-essential zlib1g-dev
-gem install bundler
-```
-
-配置 Git 用户信息：
-
-```bash
-git config --global user.name "Your Name"
-git config --global user.email "your.email@example.com"
-```
-
-确认版本：
-
-```bash
-ruby --version
-bundle --version
-```
-
-### 4. 克隆代码库
-
-建议把代码放在 WSL 的 Linux 文件系统中，例如 `~/projects/`，不要放在 `/mnt/c/` 下，以获得更好的文件监听和构建性能。
-
-```bash
-mkdir -p ~/projects
-cd ~/projects
-git clone <repo-url> dogrush.github.io
-cd dogrush.github.io
-```
-
-### 5. 安装依赖
-
-```bash
-bundle install
-```
-
-如果需要修改并重新压缩 JavaScript，再安装 npm 依赖：
-
-```bash
-npm install
-```
-
-### 6. 用 VS Code 打开项目
-
-在 WSL 的项目目录中运行：
-
-```bash
-code .
-```
-
-VS Code 会通过 WSL 扩展打开当前 Linux 环境中的项目。后续终端、Git、Jekyll 构建都建议在 VS Code 的 WSL 终端中执行。
-
-### 7. 使用 AI coding 工具协作
-
-可以在 VS Code 或终端中使用 Codex 等 AI coding 工具辅助维护本项目。建议流程：
-
-1. 先阅读 `README.md`、`CODEX.md`、`CHECK.md`，了解项目结构和当前风险。
-2. 让 AI 工具先分析相关文件，再提出或执行修改。
-3. 修改 Markdown、布局、样式或图片后，运行 `./build.sh` 验证。
-4. 涉及页面视觉效果时，运行本地预览并用浏览器检查。
-5. 提交前查看 `git status` 和 `git diff`，确认没有混入无关改动。
-
-适合交给 AI coding 工具处理的任务：
-
-- 新增或修改个人简介、研究方向、项目、代码、教学和新闻内容
-- 从 `_pages/papers.json` 重新生成论文页面
-- 梳理 Jekyll 构建错误、Liquid 模板错误或 Markdown 格式问题
-- 更新 `CODEX.md`、`CHECK.md`、`README.md` 等维护文档
-
-仍建议人工最终确认的任务：
-
-- 论文、新闻、课程、项目名称和外部链接等事实信息
-- 头像、研究插图和项目图标的视觉效果
-- 发布前的最终 `git diff`
+[北京航空航天大学杨建磊教授的学术主页](https://dogrush.github.io/)使用 Jekyll 构建，展示研究方向、学术论文、在研项目、开源软件、课程和近期动态。
 
 ## 本地预览
 
-首次使用先安装 gems：
+使用 Ruby 3.3.x 和 Bundler，具体版本见 [.ruby-version](.ruby-version) 和 [Gemfile.lock](Gemfile.lock)。首次在仓库根目录运行以下命令。之后只需启动预览，Ruby 依赖变更时再执行 `./setup.sh`。
 
 ```bash
-bundle install
-```
-
-直接启动 Jekyll：
-
-```bash
-bundle exec jekyll serve -l -H localhost
-```
-
-默认地址：
-
-```text
-http://localhost:4000/
-```
-
-也可以使用后台管理脚本：
-
-```bash
+./setup.sh
 ./preview.sh start
-./preview.sh status
-./preview.sh logs
-./preview.sh stop
 ```
 
-常见问题：
+打开 [本地首页](http://localhost:4000/)。修改页面、数据或样式后，Jekyll 会自动重建。修改 [_config.yml](_config.yml) 后运行 `./preview.sh restart`。
 
-- 修改 `_config.yml` 后需要重启 Jekyll。
-- Markdown、布局和样式通常会自动重新生成。
-- 如果 `4000` 端口被占用，可用 `PORT=4001 ./preview.sh start` 或手动指定 `bundle exec jekyll serve -P 4001`。
-- 不要手工修改 `_site/`，它是生成结果。
-
-## 生产构建
-
-推荐使用生产构建脚本生成并检查 `_site/`：
-
-```bash
-./build.sh
-```
-
-脚本会回显并确认关键设置：
-
-- `SITE_URL`：生产 URL，默认 `https://dogrush.github.io`
-- `BASEURL`：站点子路径，默认空
-- `BUILD_DESTINATION`：输出目录，默认 `_site`
-- `CLEAN_DESTINATION`：构建前清理，默认 `1`
-- `STRICT`：构建后检查，默认 `1`
-- `JEKYLL_ENV`：默认 `production`
-- `EXTRA_JEKYLL_ARGS`：传给 `jekyll build` 的额外参数
-
-示例：
-
-```bash
-SITE_URL=https://dogrush.github.io BASEURL= ./build.sh
-BUILD_DESTINATION=/tmp/dogrush-build CLEAN_DESTINATION=0 ./build.sh
-EXTRA_JEKYLL_ARGS="--future" ./build.sh
-```
-
-也可以直接调用 Jekyll 构建静态文件到 `_site/`：
-
-```bash
-bundle exec jekyll build
-```
-
-GitHub Pages 发布时会按仓库配置生成静态站点；本地提交前优先以 `./build.sh` 为准。
+- 通过 `./preview.sh status` 查看状态，`./preview.sh logs` 查看日志，`./preview.sh stop` 停止预览。
+- 也可使用 `docker compose up --build` 启动[容器预览](docker-compose.yaml)，默认同样占用 4000 端口。
+- `local/preview/` 和 `_site/` 分别存放预览和生产构建结果。请直接编辑下表中的源文件。
 
 ## 内容维护
 
-### 站点信息和导航
+| 页面 | 编辑位置 | 维护要点 |
+| --- | --- | --- |
+| About | [首页](_pages/about.md) · [履历](_data/experience.yml) | 简介写在首页，`selected_papers` 按展示顺序列出代表作 ID |
+| Research | [研究方向](_data/research.yml) | 首页的研究方向列表也从这里读取 |
+| Publications | [论文数据](_pages/papers.json) | 修改后按下节说明重新生成论文页和引用索引 |
+| Projects | [项目](_data/projects.yml) | `area` 对应研究方向的 `id`，`papers` 填论文 ID，`software` 填软件名称 |
+| Code | [开源软件](_data/code_projects.yml) | 用 `paper` 关联论文和代码仓库，独立项目填写 `title` 和 `repository` |
+| Teaching | [课程记录](_teaching/) | 按 `weight` 升序排列。`venue`、`type`、`location` 分别填写学院、课程层次和授课时段 |
+| News | [新闻](_data/news.yml) | 首页显示最新 5 条，新闻页和 [RSS](feed.xml) 显示全部 |
 
-站点标题、作者侧栏、社交链接、插件、集合和排除规则在：
+在 [_config.yml](_config.yml) 的 `author` 下修改个人信息和学术主页地址。[profiles.yml](_data/profiles.yml) 定义侧栏链接的名称、图标和顺序，[navigation.yml](_data/navigation.yml) 定义顶部菜单。
 
-```text
-_config.yml
-```
+研究方向和项目的 SVG 示意图存放在 [images/topics/](images/topics/)。更换插图时同步检查 `image`、`alt` 和 `caption`。修改标题时保留原有 `id`，以免跨页链接失效。
 
-顶部导航在：
+## 更新论文和新闻
 
-```text
-_data/navigation.yml
-```
+在 [papers.json](_pages/papers.json) 中维护论文记录。
 
-当前导航包括 About、Research、Publications、Projects、Code、Teaching 和 News。
+- 每条记录填写 `作者`、`论文题目`、`年度`，以及 `会议全称` 或 `期刊全称`。`年度` 使用四位数字字符串，如 `"2026"`。
+- `会议简称` 或 `期刊简称` 用于生成论文标题前的标签。
+- 其他页面引用的论文需要唯一的 `id`。暂缺 `论文链接` 时，首页和新闻默认链接到本站的论文条目。
 
-### 页面
+论文按年份倒序排列，同年依次列出录用待出版的会议论文、已发表的会议论文和期刊论文。会议论文正式出版后，将原记录从 `会议录用记录` 移入 `会议论文`，保留 `id` 并补全出版信息。
 
-主要页面位于：
-
-```text
-_pages/
-```
-
-常用页面：
-
-- `_pages/about.md`
-- `_pages/research.md`
-- `_pages/publications.md`
-- `_pages/project.md`
-- `_pages/code.md`
-- `_pages/news.md`
-- `_pages/teaching.html`
-
-页面地址由 front matter 中的 `permalink` 控制。多数页面使用 `author_profile: true` 显示左侧作者信息。
-
-### 论文
-
-论文数据源为：
-
-```text
-_pages/papers.json
-```
-
-生成论文页面：
+修改论文数据后，用 Python 3 重新生成论文页和引用索引。
 
 ```bash
 python3 scripts/generate_publications_md.py
 ```
 
-生成结果写入：
+将源数据和生成的 [publications.md](_pages/publications.md)、[paper_links.json](_data/paper_links.json) 一并提交。下次运行脚本会覆盖对生成文件的手动修改。
 
-```text
-_pages/publications.md
-```
-
-注意：当前 `_pages/publications.md` 已经过人工整理，包含 Google Scholar 和 DBLP 链接。重新生成后请检查 diff，避免覆盖人工优化内容。
-
-### 教学
-
-教学内容位于：
-
-```text
-_teaching/
-```
-
-`_config.yml` 中定义了 `teaching` collection：
+录用消息在 [news.yml](_data/news.yml) 中引用论文 ID，会议或期刊名称及年份会自动填入。
 
 ```yaml
-collections:
-  teaching:
-    output: true
-    permalink: /:collection/:path/
+- date: "2025-03"
+  paper: Finesse
 ```
 
-教学索引页面为：
+日期用引号包裹，支持 `YYYY-MM` 和 `YYYY-MM-DD`。录用消息可用 `url` 指向公告。其他新闻用 `text` 填写，末尾省略句号。
 
-```text
-_pages/teaching.html
-```
+## 样式和脚本
 
-### 图片与资源
+[样式入口](assets/css/main.scss) 加载主题和[自定义样式](_sass/_custom.scss)。新增图标时核对 [Font Awesome](_sass/include/_icons.scss) 或 [Academicons](assets/css/academicons.css) 中的图标规则。
 
-头像、favicon、研究插图和项目图标位于：
-
-```text
-images/
-```
-
-样式和脚本位于：
-
-```text
-assets/
-```
-
-修改 `assets/js/_main.js` 后，运行：
+首次打包时，使用 [Node.js 24](.nvmrc) 和 npm 运行 `./setup.sh --js` 安装依赖。修改[导航脚本](assets/js/plugins/navigation.js)或[主脚本](assets/js/_main.js)后，重新打包并将 `assets/js/main.min.js` 与源文件一起提交。
 
 ```bash
+source scripts/env.sh
 npm run build:js
+node --check assets/js/main.min.js
 ```
 
-生成结果为：
-
-```text
-assets/js/main.min.js
-```
-
-## 部署
-
-本仓库适合 GitHub Pages 工作流。通常只需要提交源码，GitHub Pages 会根据 Jekyll 配置生成站点。
-
-发布前建议：
+## 提交前检查
 
 ```bash
 ./build.sh
-git status
-git diff
+BASEURL=/faculty BUILD_DESTINATION=.build/faculty ./build.sh
 ```
 
-请不要把 `_site/` 当作源码维护；它是本地生成结果，排查问题时可以查看，但修改应回到 `_pages/`、`_teaching/`、`_includes/`、`_layouts/`、`_sass/`、`assets/` 或 `images/`。
+第一条命令构建主站，第二条验证子路径部署。[构建检查](scripts/check_site.rb) 覆盖站内链接、锚点、图片、字体、图标、论文分类和新闻同步。对于站内未引用的图片和字体，构建会给出提示。外部链接需单独核实。
 
-## 维护文档
+[GitHub Actions](.github/workflows/build.yml) 在向 `master` 推送或更新拉取请求时核对生成文件并验证两种部署路径。发布方式由仓库的 GitHub Pages 设置决定。
 
-更详细的工程说明见：
-
-- `CODEX.md`：项目结构、构建逻辑、内容维护和调试说明
-- `CHECK.md`：最近一次代码库体检报告、已验证项目、剩余风险和建议
-
-协作开发时，建议先读本 README，再查看 `CODEX.md` 中与当前任务相关的部分。
+模板源自 Academic Pages 和 Minimal Mistakes，沿用 [MIT 许可](LICENSE)。感谢原模板贡献者 Michael Rose 和 Robert Zupko。

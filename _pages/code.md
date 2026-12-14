@@ -1,11 +1,10 @@
 ---
 permalink: /code/
 title: "Software & Code"
+description: "Source code and guides for CIMFlow, EmbodiRun and EmbodiInfer, covering compute-in-memory accelerators, robot deployment and embodied AI inference."
 author_profile: true
 ---
 
-We have open-sourced several research projects. Below are some of our key repositories.
-
 {% for item in site.data.code_projects %}
-  {% include project-card.html image=item.image title=item.title description=item.description links=item.links %}
+  {% include project-card.html item=item %}
 {% endfor %}

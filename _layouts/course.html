@@ -1,0 +1,9 @@
+---
+layout: single
+---
+<p>{% include course-tags.html course=page %}</p>
+<p>Beihang University &middot; {{ page.location | escape }}</p>
+
+{{ content }}
+
+<p><a href="{{ '/teaching/' | relative_url }}#course-{{ page.url | split: '/' | last }}">All courses</a></p>

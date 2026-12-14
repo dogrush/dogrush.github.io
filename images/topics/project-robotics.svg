@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 208" role="img" aria-labelledby="title desc">
+  <title id="title">A device–edge split for a vision-language-action model</title>
+  <desc id="desc">In this example, the robot encodes visual input and sends features to an edge server. The policy backbone runs on the server. Its output returns to the robot for action decoding.</desc>
+  <style>
+    :root {
+      --paper:#f8fafc; --ink:#162e4c; --muted:#506680; --rule:#c2d0df;
+      --blue:#235ca1; --sky:#dceafb; --teal:#08776f; --mint:#d7f2eb;
+      --ember:#ae4b17; --sand:#ffead7;
+    }
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --paper:#202c3b; --ink:#edf3fa; --muted:#c1cede; --rule:#51677e;
+        --blue:#91c1ff; --sky:#273f5e; --teal:#6edaca; --mint:#1c4948;
+        --ember:#ffb77e; --sand:#573a2b;
+      }
+    }
+    text { font: 16px Arial, sans-serif; fill:var(--ink); text-anchor:middle }
+    .label { font-weight:600 }
+    .note { font-size:15px; fill:var(--muted) }
+  </style>
+  <defs>
+    <marker id="lead" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--blue)"/>
+    </marker>
+    <marker id="flow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--teal)"/>
+    </marker>
+  </defs>
+  <rect width="336" height="208" fill="var(--paper)"/>
+  <!-- Placement is illustrative. The split can change at runtime. -->
+  <rect x="10" y="12" width="123" height="184" rx="8" fill="var(--sky)"/>
+  <rect x="203" y="12" width="123" height="184" rx="8" fill="var(--mint)"/>
+  <text x="71.5" y="36" class="label" style="fill:var(--blue)">Robot</text>
+  <text x="264.5" y="36" class="label" style="fill:var(--teal)">Edge server</text>
+  <g fill="var(--paper)" stroke-width="1.6" stroke="var(--blue)">
+    <rect x="20" y="49" width="103" height="52" rx="5"/>
+    <rect x="20" y="132" width="103" height="52" rx="5"/>
+    <rect x="213" y="91" width="103" height="52" rx="5" stroke="var(--teal)"/>
+  </g>
+  <text x="71.5" y="71">Vision<tspan x="71.5" dy="18">encoder</tspan></text>
+  <text x="264.5" y="113">Policy<tspan x="264.5" dy="18">backbone</tspan></text>
+  <text x="71.5" y="154">Action<tspan x="71.5" dy="18">decoder</tspan></text>
+  <path d="M123 75H258Q265 75 265 82V89" stroke="var(--blue)" stroke-width="2" fill="none" marker-end="url(#lead)"/>
+  <text x="169" y="65" class="note">Uplink</text>
+  <path d="M265 143V151Q265 158 258 158H125" stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#flow)"/>
+  <text x="169" y="180" class="note">Downlink</text>
+</svg>

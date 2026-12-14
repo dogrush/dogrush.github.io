@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 208" role="img" aria-labelledby="title desc">
+  <title id="title">Pipelining three microbatches</title>
+  <desc id="desc">In this example, each microbatch passes through three GPU stages. The middle time slot runs microbatches C, B and A on different GPUs at once. Slots are schematic, not measured durations.</desc>
+  <style>
+    :root {
+      --paper:#f8fafc; --ink:#162e4c; --muted:#506680; --rule:#c2d0df;
+      --blue:#235ca1; --sky:#dceafb; --teal:#08776f; --mint:#d7f2eb;
+      --ember:#ae4b17; --sand:#ffead7;
+    }
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --paper:#202c3b; --ink:#edf3fa; --muted:#c1cede; --rule:#51677e;
+        --blue:#91c1ff; --sky:#273f5e; --teal:#6edaca; --mint:#1c4948;
+        --ember:#ffb77e; --sand:#573a2b;
+      }
+    }
+    text { font: 16px Arial, sans-serif; fill:var(--ink); text-anchor:middle }
+    .label { font-weight:600 }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--ink)"/>
+    </marker>
+    <marker id="soft" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--muted)"/>
+    </marker>
+    <g id="batches">
+      <rect width="44" height="29" rx="3" fill="var(--blue)"/>
+      <rect x="50" width="44" height="29" rx="3" fill="var(--teal)"/>
+      <rect x="100" width="44" height="29" rx="3" fill="var(--ember)"/>
+      <text x="22 72 122" y="20" class="label" style="fill:var(--paper)">ABC</text>
+    </g>
+    <g id="handoff" fill="none" stroke="var(--muted)" stroke-width="1.7" marker-end="url(#soft)">
+      <path d="M0 0L28 19"/><path d="M50 0L78 19"/><path d="M100 0L128 19"/>
+    </g>
+  </defs>
+  <rect width="336" height="208" fill="var(--paper)"/>
+  <!-- A, B and C each follow the same three-stage schedule. -->
+  <g stroke="var(--rule)" fill="none">
+    <path d="M70 11V169M120 11V169M170 11V169M220 11V169M270 11V169M320 11V169" stroke-dasharray="3 3"/>
+    <path d="M70 34H320M70 87H320M70 140H320"/>
+  </g>
+  <text x="36" y="39" class="label">GPU 1</text>
+  <text x="36" y="92" class="label">GPU 2</text>
+  <text x="36" y="145" class="label">GPU 3</text>
+  <use href="#batches" x="73" y="19"/>
+  <use href="#handoff" x="106" y="50"/>
+  <use href="#batches" x="123" y="72"/>
+  <use href="#handoff" x="156" y="103"/>
+  <use href="#batches" x="173" y="125"/>
+  <path d="M69 169H324" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="195" y="193">Time</text>
+</svg>

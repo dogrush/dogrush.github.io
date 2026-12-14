@@ -9,10 +9,8 @@
   top: 0;
   width: 100%;
 
-  -webkit-animation: intro 0.3s both;
-          animation: intro 0.3s both;
-  -webkit-animation-delay: 0.15s;
-          animation-delay: 0.15s;
+  animation: intro 0.3s both;
+  animation-delay: 0.15s;
   z-index: 20;
 
   &::after {
@@ -28,10 +26,6 @@
     @include container;
     @include clearfix;
     padding: 0 1em;
-  
-    @include breakpoint($x-large) {
-      max-width: $x-large;
-    }
 
     nav {
       z-index: 10;
@@ -44,7 +38,6 @@
 }
 
 .masthead__menu {
-
   ul {
     margin: 0;
     padding: 0;

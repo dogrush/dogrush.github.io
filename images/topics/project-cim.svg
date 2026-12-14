@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 208" role="img" aria-labelledby="title desc">
+  <title id="title">Compiling and simulating a neural network with CIMFlow</title>
+  <desc id="desc">A compiler maps the neural network to a target compute-in-memory architecture. The simulator takes the resulting instructions and the hardware configuration as inputs.</desc>
+  <style>
+    :root {
+      --paper:#f8fafc; --ink:#162e4c; --muted:#506680; --rule:#c2d0df;
+      --blue:#235ca1; --sky:#dceafb; --teal:#08776f; --mint:#d7f2eb;
+      --ember:#ae4b17; --sand:#ffead7;
+    }
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --paper:#202c3b; --ink:#edf3fa; --muted:#c1cede; --rule:#51677e;
+        --blue:#91c1ff; --sky:#273f5e; --teal:#6edaca; --mint:#1c4948;
+        --ember:#ffb77e; --sand:#573a2b;
+      }
+    }
+    text { font: 16px Arial, sans-serif; fill:var(--ink); text-anchor:middle }
+    .label { font-weight:600 }
+    .note { font-size:15px; fill:var(--muted) }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--ink)"/>
+    </marker>
+    <marker id="lead" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--blue)"/>
+    </marker>
+    <marker id="flow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--teal)"/>
+    </marker>
+    <g id="bank">
+      <rect width="38" height="22" rx="1.5" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.5"/>
+      <path d="M9.5 0V22M19 0V22M28.5 0V22M0 7.3H38M0 14.7H38" stroke="var(--teal)" fill="none" stroke-width="1"/>
+    </g>
+    <g id="node">
+      <circle r="6.4" fill="var(--sky)" stroke="var(--blue)" stroke-width="1.8"/>
+    </g>
+  </defs>
+  <rect width="336" height="208" fill="var(--paper)"/>
+  <text x="65" y="27" class="label">Model</text>
+  <text x="269" y="27" class="label">CIM array</text>
+
+  <!-- Network graph and target array configuration. -->
+  <g stroke="var(--blue)" stroke-width="1.35" fill="none">
+    <path d="M26 50L65 45 26 72 65 72 26 94 65 99M26 50L65 72M26 72L65 99"/>
+    <path d="M65 45L104 58 65 72 104 86 65 99M65 99L104 58M65 45L104 86"/>
+  </g>
+  <use href="#node" x="26" y="50"/><use href="#node" x="26" y="72"/><use href="#node" x="26" y="94"/>
+  <use href="#node" x="65" y="45"/><use href="#node" x="65" y="72"/><use href="#node" x="65" y="99"/>
+  <use href="#node" x="104" y="58"/><use href="#node" x="104" y="86"/>
+  <g transform="translate(220 39)">
+    <rect width="98" height="66" rx="5" stroke-width="1.6" stroke="var(--teal)" fill="none"/>
+    <use href="#bank" x="7" y="7"/><use href="#bank" x="53" y="7"/>
+    <use href="#bank" x="7" y="37"/><use href="#bank" x="53" y="37"/>
+    <path d="M49 7V59M7 33H91" stroke="var(--teal)" stroke-width="2"/>
+  </g>
+
+  <g stroke-width="1.8" fill="none">
+    <path d="M65 106V146" stroke="var(--blue)" marker-end="url(#lead)"/>
+    <path d="M269 105V146" stroke="var(--teal)" marker-end="url(#flow)"/>
+    <path d="M219 72H142V118H98V146" stroke="var(--teal)" stroke-dasharray="4 3" marker-end="url(#flow)"/>
+    <path d="M117 169H217" stroke="var(--ink)" marker-end="url(#arrow)"/>
+  </g>
+  <text class="note" x="179" y="62">Config.</text>
+  <text class="note" x="167" y="158">Instructions</text>
+  <rect x="13" y="148" width="104" height="42" rx="5" fill="var(--sky)" stroke="var(--blue)" stroke-width="1.6"/>
+  <rect x="219" y="148" width="104" height="42" rx="5" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.6"/>
+  <text x="65" y="175" class="label">Compiler</text>
+  <text x="271" y="175" class="label">Simulator</text>
+</svg>

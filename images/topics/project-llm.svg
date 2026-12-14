@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 208" role="img" aria-labelledby="title desc">
+  <title id="title">Layer-wise token pruning</title>
+  <desc id="desc">Illustrative token positions at successive layers. Positions 2 and 6 drop out first, then 3 and 7. Later layers retain positions 1, 4, 5 and 8.</desc>
+  <style>
+    :root {
+      --paper:#f8fafc; --ink:#162e4c; --muted:#506680; --rule:#c2d0df;
+      --blue:#235ca1; --sky:#dceafb; --teal:#08776f; --mint:#d7f2eb;
+      --ember:#ae4b17; --sand:#ffead7;
+    }
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --paper:#202c3b; --ink:#edf3fa; --muted:#c1cede; --rule:#51677e;
+        --blue:#91c1ff; --sky:#273f5e; --teal:#6edaca; --mint:#1c4948;
+        --ember:#ffb77e; --sand:#573a2b;
+      }
+    }
+    text { font: 16px Arial, sans-serif; fill:var(--ink); text-anchor:middle }
+    .label { font-weight:600 }
+    .note { font-size:15px; fill:var(--muted) }
+  </style>
+  <defs>
+    <marker id="lead" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--blue)"/>
+    </marker>
+    <rect id="keep" x="-12" y="-13" width="24" height="26" rx="4" fill="var(--sky)" stroke="var(--blue)" stroke-width="1.6"/>
+    <rect id="drop" x="-12" y="-13" width="24" height="26" rx="4" fill="var(--sand)" stroke="var(--ember)" stroke-width="1.6" stroke-dasharray="4 2"/>
+    <path id="stop" d="M-4 -4L4 4M4 -4L-4 4" fill="none" stroke="var(--ember)" stroke-width="2" stroke-linecap="round"/>
+  </defs>
+  <rect width="336" height="208" fill="var(--paper)"/>
+  <text class="label" x="43" y="33">Prompt</text>
+  <text x="43" y="91">Layer <tspan font-style="italic">i</tspan></text>
+  <text x="43" y="149">Layer <tspan font-style="italic">j</tspan></text>
+
+  <!-- The token numbers are input positions, retained across layers. -->
+  <g stroke="var(--blue)" fill="none" stroke-width="1.6" marker-end="url(#lead)">
+    <path d="M99 42L127 70"/><path d="M159 42V70"/><path d="M189 42V70"/>
+    <path d="M219 42V70"/><path d="M279 42L251 70"/><path d="M309 42L281 70"/>
+    <path d="M129 100L157 128"/><path d="M189 100V128"/>
+    <path d="M219 100V128"/><path d="M279 100L251 128"/>
+  </g>
+  <g transform="translate(0 27)">
+    <use href="#keep" x="99"/><use href="#drop" x="129"/><use href="#keep" x="159"/>
+    <use href="#keep" x="189"/><use href="#keep" x="219"/><use href="#drop" x="249"/>
+    <use href="#keep" x="279"/><use href="#keep" x="309"/>
+    <text x="99 129 159 189 219 249 279 309" y="6">12345678</text>
+    <use href="#stop" x="129" y="26"/><use href="#stop" x="249" y="26"/>
+  </g>
+  <g transform="translate(0 85)">
+    <use href="#keep" x="129"/><use href="#drop" x="159"/><use href="#keep" x="189"/>
+    <use href="#keep" x="219"/><use href="#drop" x="249"/><use href="#keep" x="279"/>
+    <text x="129 159 189 219 249 279" y="6">134578</text>
+    <use href="#stop" x="159" y="26"/><use href="#stop" x="249" y="26"/>
+  </g>
+  <g transform="translate(0 143)">
+    <use href="#keep" x="159"/><use href="#keep" x="189"/>
+    <use href="#keep" x="219"/><use href="#keep" x="249"/>
+    <text x="159 189 219 249" y="6">1458</text>
+  </g>
+  <g transform="translate(0 187)">
+    <use href="#keep" transform="translate(71 0) scale(.63)"/>
+    <text x="122" y="5" class="note">Retained</text>
+    <use href="#drop" transform="translate(197 0) scale(.63)"/>
+    <text x="243" y="5" class="note">Pruned</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+name: Check site build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BUNDLE_FROZEN: "true"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Check generated publications
+        run: |
+          git ls-files --error-unmatch _pages/publications.md _data/paper_links.json
+          python3 scripts/generate_publications_md.py
+          git diff --exit-code -- _pages/publications.md _data/paper_links.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:js
+      - run: node --check assets/js/main.min.js
+      - run: git diff --exit-code --stat -- assets/js/main.min.js
+      - name: Build and verify the site
+        run: |
+          ./build.sh
+          test -s _site/index.html
+          test -s _site/publications/index.html
+          test -s _site/assets/js/main.min.js
+      - name: Verify deployment under a subpath
+        run: BASEURL=/faculty BUILD_DESTINATION=.build/faculty ./build.sh

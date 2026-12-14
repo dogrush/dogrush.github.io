@@ -1,9 +1,32 @@
-- title: "Intelligent Computing Systems and Architectures"
-  image: "/images/research-arch.svg"
-  description: "We explore novel computer architectures designed for intelligent computing workloads, including accelerator design, hardware-software co-optimization, and domain-specific architectures for AI applications."
-- title: "ML/LLM Systems and Infrastructure"
-  image: "/images/research-mlsys.svg"
-  description: "We research efficient systems and infrastructure for machine learning and large language models, covering training/inference optimization, distributed systems, and resource management for large-scale AI workloads."
-- title: "Systems for Embodied Intelligence"
-  image: "/images/research-embodied.svg"
-  description: "We investigate computing systems that bridge AI with the physical world, including robotics systems, real-time perception-processing pipelines, and edge-cloud collaborative architectures for embodied AI applications."
+- id: architectures
+  title: Intelligent Computing Architectures
+  image: /images/topics/research-architecture.svg
+  caption: From workloads to accelerators
+  alt: "Neural networks and cryptographic algorithms guide the joint design of software, compute-in-memory arrays and specialized arithmetic cores."
+  description: >-
+    We design hardware and software together to reduce the energy and time
+    that computation requires. For neural networks, we move computation
+    into memory arrays to limit data movement. For cryptography, we design
+    processors around the arithmetic that dominates each algorithm.
+
+- id: machine-learning
+  title: Machine Learning Systems
+  image: /images/topics/research-ml-systems.svg
+  caption: From training to deployment
+  alt: "A GPU cluster trains a model that can run on a server or be compressed for inference on an edge device."
+  description: >-
+    We study how to train and deploy machine learning models across GPU
+    clusters, servers and edge devices. Our work ranges from scheduling
+    distributed training and serving large language models to compressing
+    models for devices with limited memory and power.
+
+- id: embodied-intelligence
+  title: Systems for Embodied Intelligence
+  image: /images/topics/research-embodied.svg
+  caption: Robot and edge server coordination
+  alt: "A robot observes its environment and acts on it. It sends features to a nearby server and uses the predictions it receives to choose actions."
+  description: >-
+    A robot needs to turn camera images and instructions into actions before
+    the scene changes. We study how to divide that work between a robot and a
+    nearby server. We also investigate how world models can help robots predict
+    the consequences of a move.

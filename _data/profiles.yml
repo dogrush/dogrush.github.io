@@ -1,0 +1,19 @@
+# Keys refer to author URLs in _config.yml and also populate the homepage's sameAs list.
+- key: googlescholar
+  label: Google Scholar
+  icon: ai ai-google-scholar ai-fw
+- key: dblp
+  label: DBLP
+  icon: ai ai-dblp ai-fw
+- key: arxiv
+  label: arXiv
+  icon: ai ai-arxiv ai-fw
+- key: researchgate
+  label: ResearchGate
+  icon: fab fa-fw fa-researchgate
+- key: orcid
+  label: ORCID
+  icon: ai ai-orcid ai-fw
+- key: github_url
+  label: GitHub
+  icon: fab fa-fw fa-github

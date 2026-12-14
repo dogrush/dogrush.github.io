@@ -1,0 +1,5 @@
+{% assign level = include.course.type | remove: " Course" %}
+<span class="course-tags">
+  <span class="tag tag--neutral">{{ include.course.venue | escape }}</span>
+  <span class="tag tag--{{ level | slugify }}">{{ level | escape }}</span>
+</span>

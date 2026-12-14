@@ -1,0 +1,11 @@
+<ul class="experience-list">
+  {% for item in site.data.experience %}
+    <li>
+      <span>{{ item.period | replace: '-', '–' | escape }}</span>
+      <div>
+        <strong>{{ item.role | escape }}</strong>
+        <span>{{ item.institution | escape }}</span>
+      </div>
+    </li>
+  {% endfor %}
+</ul>

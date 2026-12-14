@@ -1,0 +1,18 @@
+{% assign updates = site.data.news | sort: "date" | reverse %}
+{% assign count = include.limit | default: updates.size %}
+<ul class="news-list">
+  {% for entry in updates limit:count %}
+    <li>
+      <time datetime="{{ entry.date }}">{{ entry.date | slice: 0, 7 | replace: "-", "." }}</time>
+      {% if entry.paper %}
+        {% assign paper = site.data.paper_links[entry.paper] %}
+        <span class="news-event">
+          <a href="{{ entry.url | default: paper.url | relative_url | escape }}">{{ entry.paper | escape }}</a>
+          <span>accepted by {% include venue-tag.html paper=paper %}</span>
+        </span>
+      {% else %}
+        <span>{{ entry.text | escape }}</span>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

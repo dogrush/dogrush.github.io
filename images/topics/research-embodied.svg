@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 208" role="img" aria-labelledby="title desc">
+  <title id="title">Robots, edge computing and the physical world</title>
+  <desc id="desc">The robot observes its environment and acts on it. A nearby edge server processes features and returns predictions to help plan the next action.</desc>
+  <style>
+    :root {
+      --paper:#f8fafc; --ink:#162e4c; --blue:#235ca1; --sky:#dceafb;
+      --teal:#08776f; --mint:#d7f2eb; --accent:#ae4b17; --sand:#ffead7;
+    }
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --paper:#202c3b; --ink:#edf3fa; --blue:#91c1ff; --sky:#273f5e;
+        --teal:#6edaca; --mint:#1c4948; --accent:#ffb77e; --sand:#573a2b;
+      }
+    }
+    text { font:600 16px Arial, sans-serif; text-anchor:middle; fill:var(--ink); stroke:none }
+    .note { font-weight:400; font-size:15px }
+    .blue { stroke:var(--blue); fill:var(--sky) }
+    .teal { stroke:var(--teal); fill:var(--mint) }
+    .orange { stroke:var(--accent); fill:var(--sand) }
+    .lines { stroke-linejoin:round; stroke-linecap:round; stroke-width:1.8 }
+  </style>
+  <defs>
+    <marker id="to-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--blue)"/>
+    </marker>
+    <marker id="to-teal" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--teal)"/>
+    </marker>
+    <marker id="to-accent" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <rect width="336" height="208" fill="var(--paper)"/>
+  <g class="lines">
+    <!-- Robot and edge server exchange information in both directions. -->
+    <g fill="none" stroke="var(--blue)" marker-end="url(#to-blue)">
+      <path d="M26 107V33H160"/>
+      <path d="M160 62H59V106"/>
+    </g>
+    <text x="91" y="24" class="note">Features</text>
+    <text x="108" y="83" class="note">Predictions</text>
+    <g class="blue">
+      <rect x="165" y="13" width="158" height="72" rx="8"/>
+      <g id="server">
+        <rect x="178" y="26" width="57" height="19" rx="3" fill="var(--paper)"/>
+        <path d="M185 33H203M185 38H203"/>
+        <circle cx="225" cy="35.5" r="2.7"/>
+      </g>
+      <use href="#server" y="25"/>
+    </g>
+    <text x="278" y="45">Edge</text>
+    <text x="278" y="64">server</text>
+    <!-- A sensor-equipped mobile manipulator. -->
+    <g class="teal">
+      <path d="M26 159V135L50 113 76 125" fill="none" stroke-width="11"/>
+      <path d="M26 159V135L50 113 76 125" fill="none" stroke="var(--mint)" stroke-width="7"/>
+      <circle cx="26" cy="135" r="7"/><circle cx="50" cy="113" r="6"/>
+      <path d="M75 126L69 135V143M75 126L83 135V143" fill="none" stroke-width="3"/>
+      <rect x="68" y="119" width="15" height="10" rx="2"/>
+      <rect x="39" y="143" width="23" height="15" rx="3"/>
+      <circle cx="55" cy="150" r="2.7" fill="var(--paper)"/>
+      <rect x="11" y="155" width="73" height="16" rx="5"/>
+      <circle cx="26" cy="170" r="7" fill="var(--paper)"/>
+      <circle cx="69" cy="170" r="7" fill="var(--paper)"/>
+    </g>
+    <path d="M96 129H229" class="teal" marker-end="url(#to-teal)"/>
+    <path d="M229 157H96" class="orange" marker-end="url(#to-accent)"/>
+    <text x="162" y="120" class="note">Actions</text>
+    <text x="162" y="177" class="note">Observations</text>
+    <!-- The physical scene changes after each action. -->
+    <g class="orange">
+      <g id="block">
+        <path d="M243 146L261 137 279 146V166L261 175 243 166Z"/>
+        <path d="M243 146L261 155 279 146M261 155V175" fill="none"/>
+      </g>
+      <use href="#block" x="36"/>
+      <use href="#block" x="18" y="-29"/>
+    </g>
+    <text x="47" y="198">Robot</text>
+    <text x="278" y="198">Environment</text>
+  </g>
+</svg>

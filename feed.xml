@@ -1,0 +1,23 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>{{ site.name | xml_escape }} – Research News</title>
+    <link>{{ '/news/' | absolute_url | xml_escape }}</link>
+    <description>Research news and announcements from {{ site.name | xml_escape }} at Beihang University.</description>
+    {% assign updates = site.data.news | sort: "date" | reverse %}
+    {% for entry in updates %}
+      {% assign paper = site.data.paper_links[entry.paper] %}
+      <item>
+        <title>{% if entry.paper %}{{ entry.paper | xml_escape }} accepted by {{ paper.venue | xml_escape }} {{ paper.year }}{% else %}{{ entry.text | xml_escape }}{% endif %}</title>
+        <link>{% if entry.paper %}{{ entry.url | default: paper.url | absolute_url | xml_escape }}{% else %}{{ '/news/' | absolute_url | xml_escape }}{% endif %}</link>
+        <guid isPermaLink="false">{{ site.url }}/news/{{ entry.date }}/{{ entry.paper | default: entry.text | slugify }}</guid>
+        {% if entry.date.size == 10 %}<pubDate>{{ entry.date | date_to_rfc822 }}</pubDate>{% endif %}
+      </item>
+    {% endfor %}
+  </channel>
+</rss>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 208" role="img" aria-labelledby="title desc">
+  <title id="title">From algorithms to specialized hardware</title>
+  <desc id="desc">Neural networks map to compute-in-memory arrays and cryptographic operations map to arithmetic cores. Both designs depend on decisions made jointly in software and hardware.</desc>
+  <style>
+    :root {
+      --paper:#f8fafc; --ink:#162e4c; --blue:#235ca1; --sky:#dceafb;
+      --teal:#08776f; --mint:#d7f2eb; --accent:#ae4b17; --sand:#ffead7;
+    }
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --paper:#202c3b; --ink:#edf3fa; --blue:#91c1ff; --sky:#273f5e;
+        --teal:#6edaca; --mint:#1c4948; --accent:#ffb77e; --sand:#573a2b;
+      }
+    }
+    text { font:600 16px Arial, sans-serif; text-anchor:middle; fill:var(--ink); stroke:none }
+    .note { font-weight:400; font-size:15px }
+    .blue { stroke:var(--blue); fill:var(--sky) }
+    .teal { stroke:var(--teal); fill:var(--mint) }
+    .orange { stroke:var(--accent); fill:var(--sand) }
+    .lines { stroke-linejoin:round; stroke-linecap:round; stroke-width:1.8 }
+  </style>
+  <defs>
+    <marker id="to-blue" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--blue)"/>
+    </marker>
+    <marker id="to-teal" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="var(--teal)"/>
+    </marker>
+  </defs>
+  <rect width="336" height="208" fill="var(--paper)"/>
+  <!-- Two workloads share the same design process. -->
+  <g class="lines">
+    <g class="blue" transform="translate(86 28)">
+      <path d="M-34 -11L0 -15 -34 11 0 15 -34 -11 0 0 -34 11M0 -15L34 -11 0 15 34 11 0 -15M34 -11L0 0 34 11" fill="none" stroke-width="1.4"/>
+      <circle cx="-34" cy="-11" r="5"/><circle cx="-34" cy="11" r="5"/>
+      <circle cy="-15" r="5"/><circle r="5"/><circle cy="15" r="5"/>
+      <circle cx="34" cy="-11" r="5"/><circle cx="34" cy="11" r="5"/>
+    </g>
+    <g class="teal" transform="translate(250 29)">
+      <path d="M-46 0H46M0 -20V20" stroke-width="1" opacity=".7"/>
+      <path d="M39 -20C13 8 10 -4 -11 -12C-39 -22 -52 22 -11 12C10 4 13 -8 39 20" fill="none" stroke-width="2.5"/>
+      <path d="M-45 -6L44 -12" fill="none" stroke="var(--accent)"/>
+      <circle class="orange" cx="-31" cy="-7" r="3.6"/>
+      <circle class="orange" cx="-2" cy="-9" r="3.6"/>
+      <circle class="orange" cx="30" cy="-11" r="3.6"/>
+    </g>
+    <text x="86" y="68">Neural networks</text>
+    <text x="250" y="68">Cryptography</text>
+    <path d="M86 75V88" class="blue" marker-end="url(#to-blue)"/>
+    <path d="M250 75V88" class="teal" marker-end="url(#to-teal)"/>
+    <rect x="17" y="91" width="302" height="31" rx="5" fill="var(--ink)"/>
+    <text x="168" y="112" style="fill:var(--paper)">Hardware–software co-design</text>
+    <path d="M86 124V138" class="blue" marker-end="url(#to-blue)"/>
+    <path d="M250 124V138" class="teal" marker-end="url(#to-teal)"/>
+    <!-- Memory banks and a programmable arithmetic datapath. -->
+    <g class="blue">
+      <rect x="41" y="142" width="90" height="33" rx="3"/>
+      <path d="M48 148H80V169H48ZM92 148H124V169H92Z" fill="var(--paper)"/>
+      <path d="M56 148V169M64 148V169M72 148V169M100 148V169M108 148V169M116 148V169M48 155H80M48 162H80M92 155H124M92 162H124" stroke-width="1.2"/>
+    </g>
+    <g class="teal">
+      <rect x="208" y="142" width="84" height="33" rx="3"/>
+      <path d="M201 149H208M201 158H208M201 167H208M292 149H299M292 158H299M292 167H299"/>
+      <path d="M215 149H237V168H215ZM241 149H259L254 158 259 168H241L246 158ZM263 149H285V168H263Z" fill="var(--paper)"/>
+      <path d="M220 158H232M226 152V164M269 153L279 163M269 163L279 153" stroke-width="2"/>
+    </g>
+    <text x="86" y="197">In-memory arrays</text>
+    <text x="250" y="197">Arithmetic cores</text>
+  </g>
+</svg>
