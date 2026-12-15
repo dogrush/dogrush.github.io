@@ -7,12 +7,23 @@ author_profile: true
 ---
 
 {% assign courses = site.teaching | sort: "weight" %}
-<ul class="course-list">
-  {% for course in courses %}
-    <li id="course-{{ course.url | split: '/' | last }}">
-      <strong>{{ course.title | escape }}</strong>
-      {% include course-tags.html course=course %}
-      <span class="course-period">{{ course.location | escape }}</span>
-    </li>
-  {% endfor %}
-</ul>
+<table class="course-list" aria-label="Courses">
+  <thead>
+    <tr>
+      <th scope="col">Course</th>
+      <th scope="col" class="course-school">School</th>
+      <th scope="col" class="course-level">Level</th>
+      <th scope="col" class="course-period">Teaching period</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for course in courses %}
+      <tr id="course-{{ course.url | split: '/' | last }}">
+        <th scope="row">{{ course.title | escape }}</th>
+        <td class="course-school">{{ course.venue | escape }}</td>
+        <td class="course-level">{{ course.type | remove: " Course" | escape }}</td>
+        <td class="course-period">{{ course.location | escape }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

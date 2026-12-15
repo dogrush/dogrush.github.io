@@ -11,7 +11,7 @@
 | Publications `/publications/` | `scripts/generate_publications_md.py` renders `_pages/papers.json` into `_pages/publications.md` and `_data/paper_links.json`. |
 | Projects `/project/` | `_pages/project.md` builds the index and project sections from `_data/projects.yml`. |
 | Code `/code/` | `_pages/code.md` passes `_data/code_projects.yml` entries to `_includes/project-card.html`. |
-| Teaching `/teaching/` | `_pages/teaching.html` sorts `_teaching/` records by `weight`. The list and `_layouts/course.html` use `_includes/course-tags.html` for school and level labels. Course detail URLs are excluded from the sitemap. |
+| Teaching `/teaching/` | `_pages/teaching.html` sorts `_teaching/` records by `weight` and displays the school and level as plain text. Course details use `_includes/course-tags.html` and are excluded from the sitemap. |
 | News `/news/` | `_data/news.yml` supplies the archive, the five most recent items on the homepage and `feed.xml`. Use quoted ISO dates with month or day precision. |
 
 Navigation order comes from `_data/navigation.yml`. The page or collection entry controls its URL. The author sidebar reads `author` in `_config.yml` through `_includes/author-profile.html`. The keys in `_data/profiles.yml` select the same profile URLs for the sidebar and the homepage’s JSON-LD.

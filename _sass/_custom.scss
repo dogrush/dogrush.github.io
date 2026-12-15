@@ -17,7 +17,7 @@ html[data-theme="dark"] {
     color: inherit;
   }
 
-  thead {
+  table:not(.course-list) thead {
     background-color: var(--global-link-hover-bg);
   }
 }
@@ -763,43 +763,93 @@ html[data-theme="dark"] .topic-figure {
   align-items: baseline;
 }
 
-.course-period {
+.course-list {
+  --heading-rule: #d4dde7;
+  --course-rule: #e6ebf1;
+  max-width: 56rem;
+  margin: 1.375rem 0 0;
+  border: 0;
   color: var(--secondary-text);
   font-size: 0.925rem;
-  font-variant-numeric: tabular-nums;
-}
+  line-height: 1.4;
 
-.course-list {
-  max-width: 54rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: baseline;
-    gap: 0.35rem 1.25rem;
-    margin-bottom: 1.125rem;
-    line-height: 1.4;
+  html[data-theme="dark"] & {
+    --heading-rule: #7b8289;
+    --course-rule: #5d6266;
   }
 
-  @media (min-width: 540px) {
-    li {
-      grid-template-columns: minmax(0, 1fr) 10.5rem;
-      margin-bottom: 1.5rem;
+  th, td {
+    padding: 0;
+    border: 0;
+    vertical-align: baseline;
+  }
+
+  tbody th { color: var(--global-text-color); font-size: 1rem; }
+  .course-period { font-variant-numeric: tabular-nums; }
+
+  @media (min-width: em($x-large)) and (hover: hover) {
+    table-layout: fixed;
+
+    thead {
+      background: transparent;
+      border-bottom: 1px solid var(--heading-rule);
     }
-    .course-period { grid-area: 1 / 2; }
+
+    thead th { padding-bottom: 0.625rem; font-size: 0.875rem; font-weight: 600; }
+    .course-school { width: 15.5rem; }
+    .course-level { width: 8.75rem; }
+    .course-period { width: 10rem; }
+    tr > :not(:last-child) { padding-right: 1.25rem; }
+    tbody tr > * { padding-block: 0.75rem; }
+    tbody tr:first-child > * { padding-top: 1rem; }
+    tbody tr:last-child > * { padding-bottom: 0; }
   }
 
-  @media (min-width: em($x-large)) {
-    li { grid-template-columns: minmax(0, 1fr) 20.5rem 10.5rem; }
-    .course-tags {
+  /* Wide touchscreens also use the split layout in landscape. */
+  @media (max-width: em($x-large - 1px)), (hover: none) {
+    &, tbody { display: block; }
+
+    /* Keep column names available to screen readers when rows wrap. */
+    thead {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    tbody tr {
       display: grid;
-      grid-template-columns: 13rem 1fr;
-      justify-items: start;
+      grid-template-columns: auto 1fr auto;
+      align-items: baseline;
+      row-gap: 0.3125rem;
+      padding-block: 0.9375rem;
+      border-bottom: 1px solid var(--course-rule);
+
+      &:first-child { padding-top: 0; }
+      &:last-child { padding-bottom: 0; border: 0; }
     }
-    .course-period { grid-area: auto; }
+
+    tbody th { grid-column: 1 / 3; padding-right: 1.25rem; }
+    td { font-size: 0.9rem; }
+    td.course-period { grid-area: 1 / 3; font-size: 0.925rem; }
+    td.course-level { grid-column: 2 / -1; }
+    td.course-level::before { content: "·"; margin-inline: 0.6em; }
+  }
+
+  @media (max-width: em(539px)) {
+    tbody tr { grid-template-columns: auto 1fr; }
+    tbody th { grid-column: 1 / -1; padding-right: 0; }
+    td, td.course-period { font-size: 0.875rem; }
+    td.course-period { grid-area: 2 / 1 / 3 / -1; color: var(--global-text-color); }
+  }
+
+  @media (max-width: em(355px)) {
+    tbody tr { grid-template-columns: 1fr; }
+    td.course-level {
+      grid-column: 1;
+      &::before { content: none; }
+    }
   }
 }
 
